@@ -5,7 +5,7 @@ A self-running data pipeline that tracks **solar and wind potential at 8 of Indi
 [![Tests](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml)
 [![Daily ETL](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml)
 
-> Status: **Day 6 — live dashboard.** Pipeline, 5-year retention, data-quality checks and a 3-page Data Studio (Looker Studio) report are running. See the [Dashboard](#dashboard) section.
+> Status: **Day 6 — live dashboard.** Pipeline, 5-year retention, data-quality checks and a 3-page Data Studio (Looker Studio) report are running. **[Open the live dashboard](https://datastudio.google.com/reporting/18b32a2e-030b-4ea9-91ba-d4b1ffcf4106)**.
 
 ## Architecture
 
@@ -67,6 +67,8 @@ The daily run ends with three steps, all logged to `ops.etl_run_log`:
 **Known limitation.** North-west wind speeds in the weather data fall about 15–20% between FY2022-23 and FY2025-26 (Jaisalmer, Bhadla, Khavda; southern Muppandal is stable). Reported Northern-region wind generation also dipped in FY2024-25, so part of it is real, but the cubic power curve amplifies it near cut-in speed: Jaisalmer's estimated capacity factor drops from 21% to 8%. Treat wind estimates as an index of conditions, not metered output.
 
 ## Dashboard
+
+**Live report:** https://datastudio.google.com/reporting/18b32a2e-030b-4ea9-91ba-d4b1ffcf4106 (view-only, refreshes every 12 hours)
 
 Built in Data Studio (formerly Looker Studio) on the `public.dash_*` views (`sql/006_views.sql`, `sql/007_dashboard_public.sql`). It connects as a **read-only role** (`looker_ro`: SELECT on the dashboard views only, no access to raw tables), and data freshness is 12 hours.
 

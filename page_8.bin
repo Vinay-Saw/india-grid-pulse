@@ -1,0 +1,2093 @@
+
+
+
+
+  
+  
+  
+  
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"> 
+ <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+
+    <meta name="lang" content="en">
+<title>National Power Portal | India</title>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">window.__nppCspNonce="zA/8xigRa7ZtL3PSZ9hC6g==";</script>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/js/csp-style-bridge.js"></script>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+        (function () {
+            var pt = localStorage.getItem("pageTitle");
+            if (pt) {
+                document.title = pt;
+            }
+        })();
+</script>
+ <link rel="icon" type="image/png" href="/resources/landing/images/favicon.png" sizes="32x32">
+<meta name="keywords" content="NPP is a centralized system, for Indian Power Sector, which facilitates online data capture and disseminate Power, Sector Information.It is single source of validated data of Indian Power Sector" />
+<meta name="description" content="NPP is a centralized system for Indian Power Sector which facilitates online data capture and disseminate Power Sector Information.It is single source of validated data of Indian Power Sector" />
+
+
+ <link href="/resources/css/npp-fonts.css?v=20261016_2" rel="stylesheet">
+
+<link rel="stylesheet"  href="/resources/landing/css/bootstrap.min1.css" />
+<link rel="stylesheet"  href="/resources/landing/css/style.css?v=20261019_1" />
+
+<link rel="stylesheet"  href="/resources/landing/css/boxicons.min.css" />
+
+
+<link rel="stylesheet" href="/resources/landing/css/fontawesome-all.css" media="all">
+
+<link rel="stylesheet" href="/resources/css/npp-dbim-theme.min.css?v=20261104_3" />
+<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/js/npp-theme-switcher.js?v=20261018_2" defer></script>
+ 
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/js/jquery.min.js"></script>
+  <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/js/jquery-compat-1to3.js"></script>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/landing/js/bootstrap.min1.js"></script>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+ window.dojoConfig = window.dojoConfig || {};
+ window.dojoConfig.has = window.dojoConfig.has || {};
+ window.dojoConfig.has['csp-restrictions'] = true;
+ </script>
+   <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/landing/js/dojo.js"></script>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/js/npp-lang-persist.js?v=20261013_1"></script>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/bmap/js/web-db.js"></script>
+
+<style nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+input[type=text], select, textarea {
+ 
+  padding: 5px;
+  border: 1px solid var(--color-grey-02);
+  border-radius: 4px;
+  box-sizing: border-box;
+ 
+  
+  resize: vertical;
+  color: var(--color-text);
+}
+@media print {
+  .navbar,
+  .navbar-nav,
+  .navbar-brand,
+  .navbar-collapse {
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .dropdown-menu {
+    display: block !important;
+    position: static !important;
+  }
+}
+.navbar{
+width: 100%;
+}
+.navbar-brand img {
+  max-width: 90%;
+  height: auto !important;
+}
+.navbar-brand {
+    min-width: 120px; /* ensures area for logo even at 200% zoom */
+    display: inline-flex;
+    align-items: center;
+}
+
+.navbar-brand img {
+    flex-shrink: 0 !important;
+    max-height: 90px;
+    height: auto;
+    width: auto;
+}
+.navbar-toggler {
+    margin-left: auto;
+}
+@media (min-resolution: 2dppx) {
+  .navbar-brand img {
+    image-rendering: crisp-edges;
+  }
+}
+@media (min-width: 2000px), (min-resolution: 2dppx) {
+    #MLTIMG001 {
+        max-height: 80px;
+    }
+}
+.top-header li a, .top-header li a:hover{color: var(--color-white);}
+.acc1{margin-left:8px; margin-right:8px;}
+@media (max-width:800px)  {
+.notonmonile{display:none!important;}
+.skip-navigation-section{height:auto!important;}
+.history_lrg_surp {
+        padding: 6px !important;
+        font-size: 90%;
+        margin-top: 0px;
+        margin-right: 0px;
+    }
+
+.acc1{margin-left:4px; margin-right:4px;}
+}
+a:focus-visible:not(.nav-link):not(.npp-logo-icon-btn):not(.npp-site-search-btn),
+button:focus-visible:not(.npp-logo-icon-btn):not(.npp-site-search-btn) {
+    outline: 3px solid var(--color-focus-ring);
+    outline-offset: 3px;
+}
+ 
+ 
+
+.help table {
+border-collapse: collapse;
+width: 100%;
+text-align: center;
+border: 2px solid var(--color-grey-02);
+margin:0px 0px 20px 0px;
+
+}
+.help th, .help td {
+padding: 10px; 
+border: 1px solid var(--color-grey-01);
+}
+.help th {
+background-color: var(--color-primary);
+color: var(--color-white);
+}
+
+
+.help #customers {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    margin: 4px 0px 16px 0px; 
+
+}
+
+.help #customers1 {
+    font-family: Arial, Helvetica, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+    margin: 4px 0px 16px 0px;   
+    border-collapse: collapse;
+   border-spacing: 0;
+}
+
+  .help #customers {
+        width: 100%;
+      
+    }
+
+ .reports .card-body ul li a {
+    padding: 10px 10px;
+}
+
+.reports .card-body ul li
+ 	{
+    height: 50px;
+    }
+.reports .card-body img
+ 	{
+    position:relative; 
+    top: 0px;
+    margin-right:15px;
+    }
+  
+.reports .card-body ul li .filesize {
+    font-size: 10px;
+    color: var(--color-text-muted);
+position:relative;
+top:11px;
+margin-left: -24px;
+padding:2px;
+/*display:block;*/
+}
+.reports .card-body ul li .filesize1 {
+    font-size: 10px;
+    color: var(--color-primary);
+position:relative;
+top:-5px;
+margin-left: 3px;
+    padding: 3px;
+/*display:block;*/
+}
+.reports .dfile {
+    width: 144px!important; padding-top: 4px;
+}
+
+.fbpage .section-title{margin:0 auto;}
+.fbpage .capchaset{display:inline; margin:10px; margin-bottom:0px;}
+.fbpage .capchaset button{margin-top:10px;}
+.fbpage .form-group label, .fbpage .form-group{text-align:left;} 
+.sitemap-links ul a
+ {
+    text-align: left;
+  }
+  .gal1{padding-top:30px; padding-bottom:0px;}
+  .gal1 video {margin-top:-40px;}
+  p strong{font-weight:700;}
+
+.help #customers {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0px 20px 0px; color: var(--color-text);
+}
+
+.help #customers td, .help #customers th {
+  border: 1px solid var(--color-grey-01);
+  padding: 8px;
+}
+
+.help #customers tr:nth-child(even){background-color: var(--npp-row-stripe);}
+
+.help #customers tr:hover {background-color: var(--npp-row-hover);}
+
+.help #customers th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.help #customers td  a {color: var(--color-link) !important;}
+
+.help table caption {
+    font-size: 1.4em;
+    font-weight: 600;
+    color: var(--color-white) !important;
+    background: var(--color-primary-secondary);
+    padding-left: 15px;
+}
+
+.help caption {
+    padding-top: 8px;
+    padding-bottom: 8px;
+    color: var(--color-text-muted);
+    text-align: left;
+}
+
+.help #customers1 {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+  margin: 10px 0px 20px 0px; color: var(--color-text);
+}
+
+.help #customers1 td, .help #customers1 th {
+  border: 1px solid var(--color-grey-01);
+  padding: 8px;
+}
+
+.help #customers1 tr:nth-child(even){background-color: var(--npp-row-stripe);}
+
+.help #customers1 tr:hover {background-color: var(--npp-row-hover);}
+
+.help #customers1 th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: var(--color-primary);
+  color: var(--color-white);
+}
+
+.help #customers1 td  a {color: var(--color-link) !important;}
+/* Center modal title */
+.modal-header-center {
+    position: relative;
+    text-align: center;
+}
+
+/* Ensure title stays centered */
+.modal-header-center .modal-title {
+    width: 100%;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* Close button fixed at top-right */
+.modal-close-btn {
+    position: absolute;
+    right: 15px;
+    top: 12px;
+    font-size: 26px;
+    opacity: 0.8;
+}
+
+.modal-close-btn:hover {
+    opacity: 1;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    white-space: nowrap;
+    border: 0;
+}
+#wrapper > header label, #wrapper > header label a, #wrapper > header label li a{color: var(--color-white)!important;}
+header input[type=text], select, textarea
+ {
+    padding: 3px;    
+    }
+.lead-list ul li span{float: left!important; text-align: left; font-weight: 600;}   
+.card_new h4{float: left!important; text-align: left;} 
+.twiter-icon-size{
+	font-size: 145%;
+    margin-top: 15px;
+    }
+#MLT00557, #MLT00562{display:none;}    
+@media (min-width: 576px) {
+ .navbar-expand-sm .navbar-nav .dropdown-menu {
+        margin-left: 0
+    }
+}
+#features .dfile {
+    display: inline-grid;
+    grid-template-columns: repeat(2, auto);
+    gap: 5px 20px;
+    text-align: center;
+}
+
+#features .dfile a {
+    display: block;
+    padding:0px!important;
+}
+
+#features .dfile .filesize1 {
+    display: block;
+    font-size:10px;
+    padding:0px!important;
+}
+.h3-like
+ {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.icon-left{ max-width:60px;}
+.icon-left img{height:50px; width:auto;}
+#MLT00668{    margin-left: 0; }
+#MLT00492 { color: var(--color-white); }
+#MLT00442 { color: var(--color-white); }
+#counter { font-weight:bold; }
+#MLT00721 { display:none; }
+#MLT00417 { float: none; }
+#MLT00421 { color: var(--color-text-muted) !important; font-weight: 500; }
+.btn-get-started1 i.bx, .btn-get-started2 i.bx { font-size:24px; }
+.npp-header-logo, #MLTIMG001 { max-height:90px; }
+</style>
+</head> 
+
+<body>
+
+<!--start wrapper-->
+<div id="wrapper">
+
+
+<header > 
+<div class="container-fluid align-items-right"> 
+<div class="skip-navigation-section"> 
+<div class="text-resize-section top-pad" role="group" aria-label="Text Resize and Accessibility Options"> 
+<ul role="toolbar" aria-label="Screen Reader and Text Resize Options" class="nav"> 
+<li class="nav-item"> <a href="/screen_reader"
+   id="MLT00444"
+   aria-describedby="helpDesc"
+   data-csp-handler-cac2b282a424="">
+  Help
+</a>
+
+<span id="helpDesc" class="sr-only">
+  Go to Screen Reader Access page
+</span> </li> 
+<li class="last nav-item" > <label for="language" id="MLT00492">Select Language</label> 
+<select name="language" id="language" data-csp-handler-a9447844bc99="" > 
+<option value="en" id="MLT00009_en">English</option> 
+<option value="hi" id="MLT00009_hi">Hindi</option> 
+</select>
+<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+(function () {
+  var s = document.getElementById("language");
+  var k = localStorage.getItem("MLT_KEY") || "";
+  if (s && k) {
+    s.value = (k.indexOf("hi") !== -1) ? "hi" : (k.indexOf("tm") !== -1) ? "tm" : "en";
+  }
+}());
+</script>
+ </li> 
+<li><a href="https://www.youtube.com/@centralelectricityauthorit4580" target="_blank" rel="noopener noreferrer" aria-label="Visit Youtube Page" title="Youtube Page" data-csp-handler-8d9d262891f5="">
+        <i class="fab fa-youtube-square twiter-icon-size"></i>
+</a></li>
+<li><a href="https://x.com/CEA_India" target="_blank" rel="noopener noreferrer" aria-label="Visit Twitter Page" title="Twitter Page" data-csp-handler-82675f106250="">
+        <i class="fab fa-twitter-square twiter-icon-size"></i>
+</a></li>
+
+<li class="nav-item ml-auto">
+<a class="history_lrg_surp"
+   id="MLT00442"
+   href="#"
+   data-csp-handler-3ae3917a5af6="" 
+   target="_blank"
+   rel="noopener noreferrer"
+   aria-describedby="pushpExternal">
+  Surplus Power on PUShP
+</a>
+
+<span id="pushpExternal" class="sr-only">
+  Opens an external website
+</span></li>
+</ul> </div> 
+</div> </div> 
+</header> 
+
+<div class="container-fluid">
+ 
+<nav class="navbar navbar-expand-lg" role="navigation">
+    <a class="navbar-brand" href="/">
+        <img id="MLTIMG001" src="/resources/landing/images/logo.png"
+                          class="img-fluid" style="max-height:100px" width="180" height="90" loading="eager" decoding="async"
+             alt="National Power Portal  Government of India, Ministry of Power">
+
+    </a>
+    
+
+
+
+
+<form class="npp-site-search" role="search" action="/site-search" method="get">
+  <label class="sr-only" for="nppSiteSearch">Search the NPP website</label>
+  <input id="nppSiteSearch"
+         name="s"
+         type="search"
+         placeholder="Search the NPP website..."
+         value=""
+         autocomplete="off">
+  <button type="submit" class="npp-site-search-btn" aria-label="Search">
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+      <circle cx="10.5" cy="10.5" r="6.2" fill="none" stroke="#fff" stroke-width="2.4"></circle>
+      <path d="M15.3 15.3L21 21" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"></path>
+    </svg>
+  </button>
+</form>
+
+<div class="npp-logo-tools" role="group" aria-label="Skip to main content, language and accessibility">
+  <a href="#mainContent"
+     class="npp-logo-icon-btn npp-skip-btn"
+     id="nppSkipToMain"
+     aria-label="Skip to main content"
+     title="Skip to main content">
+    <svg viewBox="0 0 36 32" width="32" height="30" aria-hidden="true" focusable="false">
+      <rect x="7" y="3.5" width="22" height="25" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+      <path d="M12 10h12M12 14.5h12M12 19h7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+      <path d="M3.5 12v10M1.8 19.5L3.5 22l1.7-2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path>
+    </svg>
+  </a>
+  <span class="npp-tool-sep" aria-hidden="true"></span>
+  <div class="npp-lang-menu" id="nppLangMenu">
+    <button type="button"
+            class="npp-logo-icon-btn"
+            id="nppLangToggle"
+            aria-label="Change language"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="nppLangList"
+            title="English / हिंदी">
+      <svg viewBox="0 0 36 32" width="34" height="30" aria-hidden="true" focusable="false">
+        <rect x="1.5" y="3.5" width="16" height="21" rx="1.8" fill="none" stroke="currentColor" stroke-width="1.8"></rect>
+        <path d="M5 9h9.2M5 13h8M5 17h9.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        <text x="19.5" y="16" font-size="11" font-weight="700" font-family="Noto Sans Devanagari, Noto Sans, sans-serif" fill="currentColor">अ</text>
+        <text x="20.2" y="29" font-size="12" font-weight="700" font-family="Noto Sans, sans-serif" fill="currentColor">A</text>
+      </svg>
+    </button>
+    <ul class="npp-lang-dropdown" id="nppLangList" role="menu" hidden>
+      <li role="none">
+        <button type="button" role="menuitem" data-lang="en" id="nppLangEn">English</button>
+      </li>
+      <li role="none">
+        <button type="button" role="menuitem" data-lang="hi" id="nppLangHi">हिंदी</button>
+      </li>
+    </ul>
+  </div>
+  <span class="npp-tool-sep" aria-hidden="true"></span>
+
+  <div class="a11y-wrapper">
+    <button type="button"
+            class="npp-logo-icon-btn"
+            id="accessibility-btn"
+            aria-controls="accessibility-popup"
+            aria-expanded="false"
+            aria-label="Open accessibility controls"
+            title="Accessibility panel">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="5.4" r="3.2" fill="currentColor"></circle>
+        <path d="M5 13h22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M16 8.8v9.2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M16 18l-7.2 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+        <path d="M16 18l7.2 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+    </button>
+
+    <div id="accessibility-popup" class="a11y-popup" role="dialog" aria-labelledby="a11y-popup-title" hidden>
+      <div class="a11y-popup-header">
+        <div class="a11y-title-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="4.5" r="2.5" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8.5V14M12 14L8 20M12 14L16 20M7 11.5H17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <h3 id="a11y-popup-title">Accessibility Controls</h3>
+        </div>
+        <button type="button" class="a11y-close-btn" aria-label="Close">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="a11y-grid">
+        <button type="button" class="a11y-btn" data-action="dark-contrast" aria-label="Dark Contrast">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="4" y="4" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2.5" fill="currentColor"/>
+          </svg>
+          <span>DARK CONTRAST</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="invert" aria-label="Invert">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M12 3a9 9 0 0 1 0 18V3z" fill="currentColor"/>
+          </svg>
+          <span>INVERT</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="saturation" aria-label="Saturation">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3C12 3 6 10 6 14a6 6 0 0 0 12 0c0-4-6-11-6-11z" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+          <span>SATURATION</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="text-increase" aria-label="Text Size Increase">
+          <span class="a11y-text-icon">A+</span>
+          <span>TEXT SIZE INCREASE</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="text-decrease" aria-label="Text Size Decrease">
+          <span class="a11y-text-icon">A-</span>
+          <span>TEXT SIZE DECREASE</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="highlight-links" aria-label="Highlight Links">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>HIGHLIGHT LINKS</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="hide-images" aria-label="Hide Images">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <circle cx="8.5" cy="10" r="1.5" fill="currentColor"/>
+            <path d="M21 15l-5-5-4 4-2-2-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M3 3l18 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>HIDE IMAGES</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="default-cursor" aria-label="Default Cursor">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 4l7 16 2-7 7-2L4 4z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="17" cy="7" r="1.2" fill="currentColor"/>
+            <circle cx="19.5" cy="9.5" r="1" fill="currentColor"/>
+            <circle cx="15" cy="5" r="0.9" fill="currentColor"/>
+          </svg>
+          <span>DEFAULT CURSOR</span>
+        </button>
+        <button type="button" class="a11y-btn" data-action="reset" aria-label="Reset Filter">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 12a8 8 0 1 1 2.5 5.8M4 12V7m0 5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span>RESET</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" src="/resources/js/npp-a11y.js?v=20261021_3"></script>
+<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+(function () {
+  var skip = document.getElementById("nppSkipToMain");
+  if (!skip) { return; }
+  // Dashboard pages have no #mainContent element: promote their #content
+  // section to the main landmark so the skip link has a real target.
+  function ensureMainLandmark() {
+    if (document.getElementById("mainContent")) { return; }
+    var content = document.getElementById("content") || document.querySelector(".main-content");
+    if (content) {
+      // Keep the original id (dashboard CSS/JS depends on #content) and
+      // expose the section as the main landmark + skip target instead.
+      content.setAttribute("role", "main");
+      if (!content.hasAttribute("tabindex")) { content.setAttribute("tabindex", "-1"); }
+      if (content.id) { skip.setAttribute("href", "#" + content.id); }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", ensureMainLandmark);
+  } else {
+    ensureMainLandmark();
+  }
+  skip.addEventListener("click", function (e) {
+    ensureMainLandmark();
+    var target = document.getElementById("mainContent");
+    if (!target) {
+      target = document.querySelector("main, [role='main'], #content, .main-content, h1");
+    }
+    if (!target) { return; }
+    e.preventDefault();
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!target.hasAttribute("tabindex")) {
+      target.setAttribute("tabindex", "-1");
+    }
+    target.focus({ preventScroll: true });
+  });
+}());
+</script>
+<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+(function () {
+  var menu = document.getElementById("nppLangMenu");
+  var btn = document.getElementById("nppLangToggle");
+  var list = document.getElementById("nppLangList");
+  var sel = document.getElementById("language");
+  if (!menu || !btn || !list) { return; }
+
+  function currentLang() {
+    return sel && sel.value ? sel.value : "en";
+  }
+
+  function markCurrent() {
+    var lang = currentLang();
+    var items = list.querySelectorAll("[data-lang]");
+    for (var i = 0; i < items.length; i++) {
+      var on = items[i].getAttribute("data-lang") === lang;
+      items[i].classList.toggle("is-current", on);
+      items[i].setAttribute("aria-current", on ? "true" : "false");
+    }
+  }
+
+  function setOpen(open) {
+    menu.classList.toggle("is-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    if (open) {
+      list.removeAttribute("hidden");
+      markCurrent();
+    } else {
+      list.setAttribute("hidden", "hidden");
+    }
+  }
+
+  function applyLang(lang) {
+    if (!sel) { return; }
+    sel.value = lang;
+    if (typeof Event === "function") {
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+    markCurrent();
+    setOpen(false);
+  }
+
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    setOpen(!menu.classList.contains("is-open"));
+  });
+
+  list.addEventListener("click", function (e) {
+    var item = e.target.closest("[data-lang]");
+    if (item) {
+      applyLang(item.getAttribute("data-lang"));
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    if (!menu.contains(e.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      setOpen(false);
+    }
+  });
+}());
+</script>
+
+
+    
+    <button class="navbar-toggler" type="button"
+            data-toggle="collapse"
+            data-target="#navbarNavDropdown"
+            aria-controls="navbarNavDropdown"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
+       <span class="navbar-toggler-icon">=</span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNavDropdown">
+        <ul class="navbar-nav ml-auto">
+         <li class="nav-item"> <a class="nav-link" id="MLT00001" href="/" data-csp-handler-f26d70708a9c="">HOME</a> </li> 
+      <li class="nav-item">
+        <a class="nav-link" id="MLT00496" href="/aboutus" data-csp-handler-d57dc31da199="">ABOUT US</a>
+      </li>
+ 
+<li class="nav-item dropdown"> <a class="nav-link dropdown-toggle"  href="#" id="MLT00002" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false"> APPS </a>
+<div class="dropdown-menu" role="menu" aria-labelledby="MLT00002"> 
+<a class="dropdown-item" id="MLT00134" href="/" data-csp-handler-58334a9d985a="">UJALA</a> 
+
+<a class="dropdown-item" id="MLT00026" href="/" data-csp-handler-330f753b79db="" >Merit Order Despatch of Electricity for Rejuvenation of Income and Transparency</a> 
+
+<a class="dropdown-item" id="MLT00493" href="/" data-csp-handler-d69e7e49cf4d="" >Revamped Distribution Sector Scheme (RDSS)</a> 
+<a class="dropdown-item" id="MLT00494" href="/" data-csp-handler-fc6bc290ea9f="">National Feeder Monitoring System (NFMS)</a> 
+ 
+<a class="dropdown-item" id="MLT00495" href="/" data-csp-handler-585b36e2fd14="">Surplus Power on PUShP</a> 
+</div> 
+</li> 
+<li class="nav-item"> <a class="nav-link" id="MLT00003" href="/dashBoard/cp-map-dashboard" data-csp-handler-261a0e35dd00="">DASHBOARD</a> </li> 
+<li class="nav-item"> <a class="nav-link" id="MLT00004" href="/publishedReports" data-csp-handler-54760d0e7b53="">REPORTS</a> </li> 
+
+ <li class="nav-item"> <a class="nav-link" id="MLT00006" href="/gallery" data-csp-handler-86397e92329f="">GALLERY</a> </li> 
+ <li class="nav-item"> <a class="nav-link" id="MLT00007" href="#"  data-toggle="modal"  data-target="#L_Chart_1_popup">  Login </a> </li>
+  </ul> 
+  </div>
+   </nav> 
+   </div>
+
+<div id="mainContent" tabindex="-1" role="main">
+ 
+ 
+
+
+
+
+<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==" type="text/javascript"  src ="/resources/bmap/js/landing_language.js"></script> 
+  
+  
+  
+  <link rel="preload" as="image" type="image/webp" href="/resources/landing/images/banner_01.webp" fetchpriority="high">
+
+ <!-- banner -->
+<main id="myCarousel"
+      class="carousel slide"
+      data-ride="carousel"
+      data-interval="false"
+      aria-label="Homepage banner carousel"
+      aria-roledescription="carousel">
+
+ <!--  <ol class="carousel-indicators">
+    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+    <li data-target="#myCarousel" data-slide-to="1"></li>
+    <li data-target="#myCarousel" data-slide-to="2"></li>
+    <li data-target="#myCarousel" data-slide-to="3"></li>
+  </ol>
+ -->
+  <div class="carousel-inner">     
+    <div class="carousel-item active">
+      <img id="banner1" src="/resources/landing/images/banner_01.webp" alt="National Power Portal - a centralized platform for collation and dissemination of information related to the Indian Power Sector" class="d-block w-100" width="1905" height="613" fetchpriority="high" decoding="async">
+    </div>
+
+    <div class="carousel-item">
+      <img id="banner2" src="/resources/landing/images/banner_02.webp" alt="Transmission system plays an important role in supply of power to consumers, linking generating stations with the distribution system" class="d-block w-100" width="960" height="309" decoding="async">
+    </div>
+
+    <div class="carousel-item">
+      <img id="banner3" src="/resources/landing/images/banner_03.webp" alt="Ensuring reliable 24x7 adequate power supply to all consumers in the country" class="d-block w-100" width="880" height="283" decoding="async">
+    </div>
+     
+  </div>
+ <a class="carousel-control-prev"
+   href="#myCarousel"
+   data-slide="prev"
+   aria-label="Go to previous slide">
+
+    <span class="carousel-control-prev-icon" aria-hidden="true" role="presentation"></span>
+
+</a>
+
+<a class="carousel-control-next"
+   href="#myCarousel"
+   data-slide="next"
+   aria-label="Go to next slide">
+
+    <span class="carousel-control-next-icon" aria-hidden="true" role="presentation"></span>
+
+</a>
+</main>
+
+   <!-- ======= Features Section ======= -->
+    <section id="features" class="features section-bg" role="complementary" title="about us">
+      <div class="container">
+<h1 class="visually-hidden">
+National Power Portal
+</h1>
+        <div class="section-title"> <h2 class="visually-hidden">About Us</h2>
+          <p id="MLT00397">The National Power Portal (NPP) is a unified platform for the Indian power sector. It collects data online from generation and transmission utilities and presents analysed reports, graphs and statistics at national, regional and state levels.</p>
+
+    
+          
+        </div>
+        
+       
+			
+        
+
+        <div class="row content"  >
+          <div class="col-md-5" >
+            <img src="/resources/landing/images/01.webp" class="img-fluid" alt="Installed Capacity" width="350" height="380" loading="lazy" decoding="async"/>
+           
+          </div>
+          <div class="col-md-7 pt-4" >
+          
+          <div class="row">
+            <div class="col-sm-6"><h3 id="MLT00399" >Capacity (MW)</h3> <span>(Nov-2026)</span></div> 
+           
+            </div>
+          
+            
+            
+            
+            <p class="fst-italic" id="MLT00400">All India Installed Capacity</p>
+           
+    <div class="col-sm-3 box5 b2">
+        	  <h4><span id="ins_cap_nuc" data-target-value="8780.0"></span></h4>
+            <p id="MLT00401">Nuclear</p>
+        </div>
+        <div class="col-sm-3 box5 b3">
+        	  <h4><span id="ins_cap_hydro" class="counter" data-target-value="52314.66"></span></h4>
+            <p id="MLT00402">Hydro</p>
+        </div>
+        
+        <div class="col-sm-3 box5 b4">
+        	  <h4> <span id="ins_cap_ther" class="counter" data-target-value="250869.87"></span> </h4>
+            <p id="MLT00403">Thermal</p>
+        </div>
+        <div class="col-sm-3 box5 b5">
+        	  <h4> <span id="ins_cap_res" class="counter" data-target-value="250316.32"></span></h4>
+            <p id="MLT00404">RES</p>
+        </div>
+       
+ 		<div class="col-sm-3 box5 b6">
+        	  <h4><span id="ins_cap_tot" class="counter" data-target-value="562280.84"></span></h4>
+            <p id="MLT00405">Total</p>
+        </div>
+         
+            <div class=" row col-sm-3 ">
+             <a href="dashBoard/cp-map-dashboard" class="btn-get-started1"  aria-label="View Capacity Dashboard"> <i class="bx bxs-factory" aria-hidden="true"></i> <span id="MLT00736">View Capacity Dashboard</span></a>
+           <!--   <a href="#" class="btn-get-started1 "><i class="bx bx-chart" style="font-size:24px;"></i> </a> -->
+             </div>
+             
+           
+             
+          </div>
+        </div>
+        
+        		
+		   
+
+        <div class="row content">
+          
+          
+          <div class="col-md-7 pt-5 ">
+           
+            
+             <div class="row">
+            <div class="col-sm-12"> <h3 id="MLT00406"> Generation (GWH)</h3> <span> (Daily Generation on 26-Nov-2026)</span></div> 
+           
+            </div>
+            
+            <p class="fst-italic" id="MLT00407">
+               Daily Generation Source Wise
+            </p>
+             <div class="col-sm-3 box5 b2">
+        	  <h4><span id="gen_nuc" class="counter" data-target-value="170.95"></span></h4>
+            <p id="MLT00408">Nuclear</p>
+        </div>
+        <div class="col-sm-3 box5 b3">
+        	  <h4><span id="gen_hydro" class="counter" data-target-value="260.67"></span></h4>
+            <p id="MLT00409">Hydro</p>
+        </div>
+        
+        <div class="col-sm-3 box5 b4">
+        	  <h4> <span id="gen_ther" class="counter" data-target-value=" 3795.9 "></span> </h4>
+            <p id="MLT00410">Thermal</p>
+        </div>
+        <div class="col-sm-3 box5 b5">
+        	  <h4> <span id="gen_bhu" class="counter" data-target-value="6.08"></span></h4>
+            <p id="MLT00411" >Bhutan IMP</p>
+        </div>
+       
+ <div class="col-sm-3 box5 b6">
+        	  <h4><span id="gen_tot" class="counter" data-target-value="4233.6"></span></h4>
+            <p id="MLT00412">Total</p>
+        </div>
+            
+             <div class=" row col-sm-3 ">
+             <a href="dashBoard/gc-map-dashboard" class="btn-get-started1" aria-label="View Generation Dashboard" > <i class="bx bxs-bolt" aria-hidden="true"></i> <span id="MLT00737">View Generation Dashboard</span></a>
+             <!-- <a href="#" class="btn-get-started1 "><i class="bx bx-chart" style="font-size:24px;"></i> </a> -->
+             </div>
+          </div>
+          
+         
+          
+          <div class="col-md-5 text-right"  >
+            <img src="/resources/landing/images/02.webp" class="img-fluid" alt="Generation" width="350" height="380" loading="lazy" decoding="async"/>
+          </div>
+        </div>
+
+        
+<div class="row content">
+          <div class="col-md-5 pull-right" >
+             <img src="/resources/landing/images/06.webp" class="img-fluid" alt="Transmission" width="350" height="324" loading="lazy" decoding="async"/>
+          </div>
+          
+          <div class="col-md-7 pt-5 " >
+          
+           
+              <div class="row">
+            <div class="col-sm-12">  <h3 id="MLT00413">Transmission </h3><span> (Up to Nov-2026)</span></div> 
+           
+            </div>
+            
+            <p class="fst-italic" id="MLT00414">
+               All India Transmission and Transformation Capacity for <strong> 220 kV and Above Transmission Network</strong>
+            </p>
+           
+            <div class="col-sm-6 box8 b2">
+         <h4><span id="tran_line" class="counter" data-target-value="508535.0"></span></h4>
+            <p id="MLT00415">Transmission Lines</p>
+        </div>
+        <div class="col-sm-6 box8 b3">
+         <h4><span id="tran_cap" class="counter" data-target-value="1469041.0"></span></h4>
+            <p id="MLT00416">Transformation Capacity</p>
+        </div>
+       
+       
+     <div class=" row col-sm-6 ">
+             <a href="dashBoard/trans-map-dashboard" class="btn-get-started1"  aria-label="View Transmission Dashboard"> <i class="bx bx-network-chart" aria-hidden="true"></i> <span id="MLT00738">View Transmission Dashboard</span></a>
+             <!-- <a href="#" class="btn-get-started1 "><i class="bx bx-chart" style="font-size:24px;"></i> </a> -->
+             </div>
+           
+           
+           
+          </div>
+        </div>
+        
+        
+        
+        
+        
+        
+        
+        
+        
+       
+        
+        
+       
+        
+        
+        
+        
+         <div class="row content">
+          
+          
+           
+          
+          <div class="col-md-7 pt-5 " >
+         <div class="row">
+            <div class="col-sm-12"> <h3 id="MLT00424">Daily Coal Status </h3><span> (as on 29-Nov-2026)</span></div> 
+           
+            </div>
+          
+           
+            <p class="fst-italic" id="MLT00425">
+               All India Daily Coal Status
+            </p>
+            
+            <div class="col-sm-3 box5 b2">
+        	  <h4><span id="daily_stock" class="counter" data-target-value="25360.57"></span></h4>
+            <p id="MLT00426">Stock</p>
+        </div>
+        <div class="col-sm-3 box5 b3">
+        	  <h4><span id="daily_rec" class="counter" data-target-value="2738.26"></span></h4>
+            <p id="MLT00427">Receipt</p>
+        </div>
+        
+        <div class="col-sm-3 box5 b4">
+        	  <h4> <span id="daily_consum" class="counter" data-target-value="2343.99"></span> </h4>
+            <p id="MLT00428">Consumption</p>
+        </div>
+        
+       
+        <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+        function startCounter(counterId,targetValue) {
+            let current = 0;
+            const interval = 1;
+            const step = Math.ceil(targetValue / 30);
+
+            const counterInterval = setInterval(() => {
+                current += step;
+                if (current >= targetValue) {
+                    current = targetValue;
+                    clearInterval(counterInterval);
+                }
+                document.getElementById(counterId).innerText = current;
+            }, interval);
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            //const targetValue = ;
+            startCounter("ins_cap_nuc",parseFloat(document.getElementById("ins_cap_nuc").getAttribute("data-target-value"), 10));
+            startCounter("ins_cap_hydro",parseFloat(document.getElementById("ins_cap_hydro").getAttribute("data-target-value"), 10));
+            startCounter("ins_cap_ther",parseFloat(document.getElementById("ins_cap_ther").getAttribute("data-target-value"), 10));
+            startCounter("ins_cap_res",parseFloat(document.getElementById("ins_cap_res").getAttribute("data-target-value"), 10));
+            startCounter("ins_cap_tot",parseFloat(document.getElementById("ins_cap_tot").getAttribute("data-target-value"), 10));
+            startCounter("gen_nuc",parseFloat(document.getElementById("gen_nuc").getAttribute("data-target-value"), 10));
+            startCounter("gen_hydro",parseFloat(document.getElementById("gen_hydro").getAttribute("data-target-value"), 10));
+            startCounter("gen_ther",parseFloat(document.getElementById("gen_ther").getAttribute("data-target-value"), 10)); 
+            startCounter("gen_bhu",parseFloat(document.getElementById("gen_bhu").getAttribute("data-target-value"), 10));
+            startCounter("gen_tot",parseFloat(document.getElementById("gen_tot").getAttribute("data-target-value"), 10));
+            startCounter("tran_line",parseFloat(document.getElementById("tran_line").getAttribute("data-target-value"), 10));
+            startCounter("tran_cap",parseFloat(document.getElementById("tran_cap").getAttribute("data-target-value"), 10));
+            startCounter("daily_stock",parseFloat(document.getElementById("daily_stock").getAttribute("data-target-value"), 10));
+            startCounter("daily_rec",parseFloat(document.getElementById("daily_rec").getAttribute("data-target-value"), 10));
+            startCounter("daily_consum",parseFloat(document.getElementById("daily_consum").getAttribute("data-target-value"), 10));
+            // Distribution counters: section is currently hidden - guard against null (avoids console errors)
+            ["dis_urban_tot","dis_urban_com","dis_rural_tot","dis_rural_com"].forEach(function(id){
+                var el = document.getElementById(id);
+                if (el) { startCounter(id, parseFloat(el.getAttribute("data-target-value"), 10)); }
+            });
+            
+            
+        });
+    </script>  
+        
+        
+       
+      <div class=" row col-sm-8 ">
+             <a href="dashBoard/gc-map-dashboard" class="btn-get-started1"  aria-label="View Daily Coal Dashboard"> <i class="bx bxs-flame" aria-hidden="true"></i> <span id="MLT00739">View Daily Coal Dashboard</span></a>
+             <!-- <a href="#" class="btn-get-started1 "><i class="bx bx-chart" style="font-size:24px;"></i> </a> -->
+             </div>
+             
+             
+          </div>
+          
+          
+          <div class="col-md-5 pull-right" >
+             <img src="/resources/landing/images/03.webp" class="img-fluid" alt="Coal Status" width="350" height="380" loading="lazy" decoding="async"/>
+          </div>
+          
+        </div>
+        
+ 
+      </div>
+    </section><!-- End Features Section -->
+
+
+
+
+ <!-- ======= Services Section ======= -->
+<!--     <section id="services" class="services section-bg" role="complementary" title="Information Services">
+      <div class="container">
+
+        <div class="section-title">
+          <h2>Information Services</h2>
+         
+        </div>
+
+        <div class="row">
+       
+          <div class="col-xl-6">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bxl-dribbble"></i></div>
+              <h4><a href="">NPP Newsletter</a></h4>
+              <p>Our monthly newsletter highlighting news report </p>
+               <a href="#about"  data-message="This is from the first button"  role="button" class="btn-get-started scrollto" >View More</a>
+            </div>
+          </div>
+
+          <div class="col-xl-4">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-file"></i></div>
+              <h4><a href="">Notifications </a></h4>
+              <p>Latest updates from MOP, Meity and other related Govt. </p>
+               <a href="#about"  data-message="This is from the second button"  role="button"class="btn-get-started scrollto">View More</a>
+            </div>
+          </div>
+
+          <div class="col-xl-3">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-tachometer"></i></div>
+              <h4><a href="faq.html">FAQ </a></h4>
+              <p>Find answer to the most common and frequent. </p>
+               <a href="#about"  data-message="This is from the third button"  class="btn-get-started scrollto">View More</a>
+            </div>
+          </div>
+
+          <div class="col-xl-6">
+            <div class="icon-box">
+              <div class="icon"><i class="bx bx-layer"></i></div>
+              <h4><a href="">Press Releases</a></h4>
+              <p>At vero eos et accusamus et iusto odio dignissimos </p>
+               <a href="#about"  data-message="This is from the four button"  class="btn-get-started scrollto">View More</a>
+            </div>
+          </div>
+
+        </div>
+ 
+      </div>
+    </section> -->
+
+
+
+
+
+
+    
+
+
+
+
+
+
+
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+
+  
+ $(document).ready(function(){
+	 
+		var _ut = document.getElementById("upload_text"); if (_ut) { _ut.style.display = "none"; }
+		var _ui = document.getElementById("upload_image"); if (_ui) { _ui.style.display = ""; }
+		if ($.fn.slicknav && document.getElementById("menu")) { $('#menu').slicknav(); }
+	});
+ 
+
+	try
+ 	{ 
+		//debugger;
+		
+		home_url = ""; 
+		//alert(home_url);
+		//------------------------------------------------
+ 		 var jsonFile      = "/resources/bmap/js/language.json";  
+ 		 var jsonFile_org  = "/resources/bmap/js/language_org.json";  
+ 		 var jsonFile_stk  = "/resources/bmap/js/language_state_key.json";  
+ 		 var jsonFile_zon  = "/resources/bmap/js/language_zone.json";  
+
+ 	    $.getJSON(jsonFile, function (language_json) 
+ 	    { 
+ 	    	
+ 	    	//alert(jsonFile);
+ 	    	
+ 	    	
+ 	    	localStorage.setItem("MLT_language", dojo.toJson(language_json));
+ 	    	
+ 	    	$.getJSON(jsonFile_org, function (language_org_json) 
+   	   	    { 
+ 	    		//debugger;
+ 	    		var selectedMLT   =  dojo.fromJson( localStorage.getItem("MLT_language")  );
+ 	    		//alert(selectedMLT);
+ 	    		selectedMLT.fields_org_key_hi = language_org_json.fields_org_key_hi;
+ 	    		selectedMLT.fields_org_key_en = language_org_json.fields_org_key_en;
+ 	    		selectedMLT.fields_org_key_tm = language_org_json.fields_org_key_tm;
+ 	    		localStorage.setItem("MLT_language", dojo.toJson(selectedMLT));
+ 	    		
+ 	 	    	$.getJSON(jsonFile_stk, function (language_stk_json) 
+     	   	    { 
+	   	    		//debugger;
+	   	    		var selectedMLT   =  dojo.fromJson( localStorage.getItem("MLT_language")  );
+	   	    		selectedMLT.fields_state_key_hi = language_stk_json.fields_state_key_hi;
+	   	    		selectedMLT.fields_state_key_en = language_stk_json.fields_state_key_en;
+	   	    		selectedMLT.fields_state_key_tm = language_stk_json.fields_state_key_tm;
+	   	    		localStorage.setItem("MLT_language", dojo.toJson(selectedMLT));
+	   	    		
+	 	 	    	$.getJSON(jsonFile_zon, function (language_zone_json) 
+ 	     	   	    { 
+ 		   	    		//debugger;
+ 		   	    		var selectedMLT   =  dojo.fromJson( localStorage.getItem("MLT_language")  );
+ 		   	    		selectedMLT.fields_Z_G_S_hi = language_zone_json.fields_Z_G_S_hi;
+ 		   	    		selectedMLT.fields_Z_G_S_tm = language_zone_json.fields_Z_G_S_tm;
+ 		   	    		selectedMLT.fields_Z_G_S_en = language_zone_json.fields_Z_G_S_en;
+ 		   		
+ 		   	    		localStorage.setItem("MLT_language", dojo.toJson(selectedMLT));
+ 		   	    		if (window.nppLangPersist && typeof window.nppLangPersist.applyAndTranslate === "function") {
+ 		   	    			window.nppLangPersist.applyAndTranslate();
+ 		   	    		}
+ 	     	   	    });
+     	   	    });
+   	   	    });
+ 	    }); 
+ 	    
+  
+ 	    
+ 	}catch(err){alert(err);} 
+ 	
+ 	
+	try
+ 	{
+		//debugger;
+		
+		home_url = ""; 
+		
+ 		 var jsonFile = "/resources/bmap/js/map_3.json";  
+
+ 	    $.getJSON(jsonFile, function (state_geometry) 
+ 	    { 
+ 	    	try{localStorage.setItem("state_geometry", dojo.toJson(state_geometry));}catch(err){alert(err);}
+
+ 	    	web_db.get_all_india_cp_data();
+ 	    	
+ 	    	
+ 	    	// landing_language.setDefaultLanguage();
+ 	    	
+ 	    	/* Force-English on every home load was wiping Hindi when navigating back. */
+ 	    	/* document.getElementById('language').selectedIndex=0; */
+ 	     	var e = document.getElementById("language");
+ 	     	if (window.nppLangPersist && typeof window.nppLangPersist.applySaved === "function") {
+ 	     		window.nppLangPersist.applySaved();
+ 	     	}
+ 	 		var lang_key = e.options[e.selectedIndex].value;
+ 	 		landing_language.setLanguage(lang_key);
+ 	 		//landing_language.setLanguage('hi');
+ 	 		localStorage.setItem("MLT_KEY", $(language).find('option:selected').attr('id') );
+ 	 		if (window.nppLangPersist && typeof window.nppLangPersist.persist === "function") {
+ 	 			window.nppLangPersist.persist();
+ 	 		}
+ 	    	
+ 	    }); 
+ 	    
+ 	}catch(err){alert(err);} 
+ 	
+ 	
+ 	
+        $( document ).ready(function(){   
+var pgurl = window.location.href.substr(window.location.href
+		   .lastIndexOf("/")+1);
+		   console.log(pgurl);
+		 if(window.location.href.indexOf("localhost") != -1)
+			 {			 
+		  }
+		  else
+			   {
+			  console.log("home.js: -- https://npdms.gov.in/api2/userLog");
+     /*    	$.ajax({
+        	  type:     "GET",
+        	  url:      'https://npdms.gov.in/api2/userLog',
+        	  data: {         		  
+        		  pageUrl: pgurl,
+        		  pageName: "home"
+        		       		  
+        		  },        	 
+        	  success: function(data){        	
+        	 console.log(data);
+        	  }
+        	}); */
+			  }
+        });
+        </script>
+  
+   <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+   //$(function() { try{$("#"+localStorage.getItem("MLT_KEY")).attr("selected","selected");}catch(er){} });
+/* Do not clear saved language on home load â Hindi must persist until user picks English. */
+/* localStorage.removeItem("MLT_KEY"); */
+   
+   function setLanguage()
+   {
+	  // alert('Cal!!');
+  	     var e = document.getElementById("language");
+  	     var lang_key = e.options[e.selectedIndex].value;
+  	     landing_language.setLanguage(lang_key);
+  	    // localStorage.setItem("MLT_KEY1", lang_key);
+  	     localStorage.setItem("MLT_KEY", $(language).find('option:selected').attr('id') );
+  	    lastUpdate();
+   }
+   </script>
+        
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+ $( document ).ready(function(){  
+	 
+ 	$.ajax({
+ 	  type:     "GET",        	  
+ 	 url:      '/public/nppVisitCount',
+ 	  
+ 	  data: {   	  
+ 		  },        	 
+ 	  success: function(data){        	
+ 	//alert(data);
+ 	$('#counter').text(data);
+ 	  }
+ 	});
+		 
+ });
+ </script>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+/*document.addEventListener("DOMContentLoaded", function() {
+    document.getElementById("videoPopup").style.display = "flex";
+});
+
+
+const video = document.getElementById("popupVideo");
+*/
+/* Auto close when video ends */
+/*video.addEventListener("ended", function () {
+    closeVideo();
+});
+
+function openVideo() {
+    const popup = document.getElementById("videoPopup");
+
+    popup.style.display = "block";
+    popup.setAttribute("aria-hidden", "false");
+
+    video.currentTime = 0;
+    video.play();
+}
+
+function closeVideo() {
+    const popup = document.getElementById("videoPopup");
+
+    video.pause();
+    video.currentTime = 0;
+
+    popup.style.display = "none";
+    popup.setAttribute("aria-hidden", "true");
+}*/
+</script>
+
+</div> 
+     <div class= "container" role="region" aria-label="subfooter container">
+ 
+    
+         
+        
+
+   </div>
+   
+
+ <!-- ======= Cliens Section ======= -->
+    <section id="cliens" class="cliens section-bg" role="complementary" title="Government logo icon" >
+      <div class="container">
+
+        <div class="row">
+        
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <a href="#" target="_blank" data-csp-handler-c1defa1e67a0=""> <img src="/resources/landing/images/client-8.webp" class="img-fluid" alt="The National Portal of India" width="200" height="100" loading="lazy" decoding="async"></a>
+          </div>
+              <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <a href="" target="_blank" data-csp-handler-76262d409d2a=""> <img src="/resources/landing/images/client-6.webp" class="img-fluid" alt="Ministry of Power" width="400" height="140" loading="lazy" decoding="async"></a>
+          </div>
+        
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+               <a href="" target="_blank" data-csp-handler-49fad4ef10d5=""> <img src="/resources/landing/images/client-5.webp" class="img-fluid" alt="Central Electricity Authority" width="400" height="140" loading="lazy" decoding="async"></a>
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <a href="" target="_blank" data-csp-handler-992ea656ee77=""> <img src="/resources/landing/images/client-1.webp" class="img-fluid"   alt="My Gov" width="400" height="140" loading="lazy" decoding="async"></a>
+          </div>
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+            <a href="" target="_blank" data-csp-handler-e50514d47d67=""> <img src="/resources/landing/images/client-3.webp" class="img-fluid" alt="Swachh Bharat Mission" width="400" height="140" loading="lazy" decoding="async"></a>
+          </div>
+
+          <div class="col-lg-2 col-md-4 col-6 d-flex align-items-center justify-content-center">
+             <a href="" target="_blank" data-csp-handler-fcc376f4157c=""><img src="/resources/landing/images/client-4.webp" class="img-fluid" alt="Digital India" width="400" height="140" loading="lazy" decoding="async"></a>
+          </div>
+        </div>
+      </div>
+    </section><!-- End Cliens Section -->
+  <footer id="footer" role="contentinfo" aria-label="Legal links footer">
+    <div class="footer-top">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-3 col-md-6 footer-links">
+          
+            <h2 id="MLT00429">Terms and Policies</h2>
+            
+            <ul role="list">
+             <li><i class="bx bx-chevron-right"></i> <a id="MLT00430" href="/sitemap" data-csp-handler-5dd16cbe1692="">Sitemap</a></li>
+             
+             
+              <li><i class="bx bx-chevron-right"></i> <a id="MLT00431" href="/organization" data-csp-handler-5404ef1fc650="">Important Links</a></li>
+              
+             <li><i class="bx bx-chevron-right"></i> <a id="MLT00432" href="/contact" data-csp-handler-3de2c71be5e2="">Contact Us</a></li>
+             <li><i class="bx bx-chevron-right"></i> <a class="npp-footer-privacy-label" href="/help_policy#MLT00330">Privacy Policy</a></li>
+             <li><i class="bx bx-chevron-right"></i> <a class="npp-footer-terms-label" href="/help_policy#MLT00334">Terms &amp; Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+             <h2 id="MLT00433">About</h2>
+            <ul role="list">
+              <li><i class="bx bx-chevron-right"></i> <a class="npp-footer-home-label" href="/">Home</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a class="npp-footer-about-label" href="/aboutus">About Us</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a id="MLT00434" href="/disclaimer" data-csp-handler-d0565368f1d2="">Disclaimer</a></li>
+            <!--   <li><i class="bx bx-chevron-right"></i> <a href="faq.html">Frequently Asked Questions</a></li> -->
+               <li><i class="bx bx-chevron-right"></i> <a id="MLT00435" href="/feedback" data-csp-handler-8ea6f69b081f="">Feedback</a></li>
+               
+               
+            </ul>
+          </div>
+          
+          <div class="col-lg-3 col-md-6 footer-links">
+             <h2 id="MLT00436">Need Help</h2>
+            <ul role="list">
+           
+             
+          
+           <li><i class="bx bx-chevron-right"></i> <a id="MLT00437" href="/help_policy" data-csp-handler-06d0fa5939ab="" >Website policy and help</a></li>
+              <li><i class="bx bx-chevron-right"></i> <a id="MLT00438" href="/webinfomanager" data-csp-handler-925def0cec93="" >Web Information Manager</a></li>
+              <li class="npp-footer-contact"><i class="bx bx-phone"></i> <span><span class="npp-footer-phone-label">Phone</span>: <a href="tel:01126732368">011-26732368</a></span></li>
+              <li class="npp-footer-contact"><i class="bx bx-envelope"></i> <span><span class="npp-footer-email-label">Email</span>: sumit[dot]cea[at]gov[dot]in</span></li>
+            </ul>
+            <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+            (function () {
+              function nppFooterContactLang() {
+                var hi = (localStorage.getItem("MLT_KEY") || "").indexOf("_hi") !== -1;
+                document.querySelectorAll(".npp-footer-phone-label").forEach(function (el) { el.textContent = hi ? "\u092B\u094B\u0928" : "Phone"; });
+                document.querySelectorAll(".npp-footer-email-label").forEach(function (el) { el.textContent = hi ? "\u0908\u092E\u0947\u0932" : "Email"; });
+                document.querySelectorAll(".npp-footer-home-label").forEach(function (el) { el.textContent = hi ? "\u0939\u094B\u092E" : "Home"; });
+                document.querySelectorAll(".npp-footer-about-label").forEach(function (el) { el.textContent = hi ? "\u0939\u092E\u093E\u0930\u0947 \u092C\u093E\u0930\u0947 \u092E\u0947\u0902" : "About Us"; });
+                document.querySelectorAll(".npp-footer-privacy-label").forEach(function (el) { el.textContent = hi ? "\u0917\u094B\u092A\u0928\u0940\u092F\u0924\u093E \u0928\u0940\u0924\u093F" : "Privacy Policy"; });
+                document.querySelectorAll(".npp-footer-terms-label").forEach(function (el) { el.textContent = hi ? "\u0928\u093F\u092F\u092E \u090F\u0935\u0902 \u0936\u0930\u094D\u0924\u0947\u0902" : "Terms & Conditions"; });
+              }
+              document.addEventListener("DOMContentLoaded", function () {
+                nppFooterContactLang();
+                setTimeout(nppFooterContactLang, 400);
+                var sel = document.getElementById("language");
+                if (sel) { sel.addEventListener("change", function () { setTimeout(nppFooterContactLang, 150); }); }
+              });
+            }());
+            </script>
+          </div>
+
+          <div class="col-lg-3 col-md-6 footer-links">
+            <h2 id="MLT00439">Visit Counter:</h2>
+<!--           <p></p>
+-->
+           <p class="visit-counter"><span id="MLT00440" class="numcu"></span> ( <span id="counter">5292959</span> )</p>
+         
+			<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+				document.addEventListener("DOMContentLoaded", function () {
+					lastUpdate();					
+				});
+				function lastUpdate(){
+				    // get language from localStorage
+				    let lang = localStorage.getItem("MLT_KEY");
+				    console.log(lang);
+				    //landing_language
+				    if (!lang) lang = "MLT00009_en";   // default Hindi				
+				    // Prepare locale
+				    var locale = lang === "MLT00009_hi" ? "hi-IN" : "en-US";				
+				    // yesterday date
+				    const d = new Date();
+				    d.setDate(d.getDate() - 1);
+				   // format date
+				    const formatted = d.toLocaleDateString(locale, {
+				        day: "2-digit",
+				        month: "long",
+				        year: "numeric"
+				    });				
+				    // set to HTML
+				    document.getElementById("lastUpdatedText").innerText = formatted;
+				   
+				    if (!lang) lang = "MLT00009_en";
+
+				    const suffix = lang === "MLT00009_hi" ? "_hi" : "";
+
+				    // Hero banners exist only on the home page - guard to avoid console errors elsewhere
+				    ["banner1", "banner2", "banner3"].forEach(function (id, i) {
+				        var el = document.getElementById(id);
+				        if (el) { el.src = "/resources/landing/images/banner_0" + (i + 1) + suffix + ".webp"; }
+				    });
+				}
+				
+			</script>
+			<br/>
+		    <p class="last-updated">
+		    <span id="MLT00497">Last Updated</span>: <span id="lastUpdatedText"></span>
+		</p>
+          </div>
+
+        </div>
+    
+      </div>
+    </div>
+
+<div class="container footer-bottom clearfix">
+ <div class="footer-bottom-inner">
+  <div class="copyright" id="MLT00441">
+   Content owned, updated and maintained by<br>
+   Central Electricity Authority, Ministry of Power, Government of India
+  </div>
+  <div class="footer-certification" aria-hidden="false">
+   <a class="certification-link" title="Certified Quality Website"
+      href="/resources/landing/documents/cea-cqw-certificate.pdf"
+      target="_blank" rel="noopener noreferrer">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEYAAABGCAYAAABxLuKEAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAA2lpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuNS1jMDE0IDc5LjE1MTQ4MSwgMjAxMy8wMy8xMy0xMjowOToxNSAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wTU09Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9tbS8iIHhtbG5zOnN0UmVmPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvc1R5cGUvUmVzb3VyY2VSZWYjIiB4bWxuczp4bXA9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC8iIHhtcE1NOk9yaWdpbmFsRG9jdW1lbnRJRD0ieG1wLmRpZDplMmZmOWYyNi1hYWYwLTJhNGEtOWQ0OS1iMGQ4ODVkN2YzMDEiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6MTdEMkJDNjREMkIxMTFFQzk3RUU5MDQ4OTQ0OTk5MzMiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6MTdEMkJDNjNEMkIxMTFFQzk3RUU5MDQ4OTQ0OTk5MzMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENDIChXaW5kb3dzKSI+IDx4bXBNTTpEZXJpdmVkRnJvbSBzdFJlZjppbnN0YW5jZUlEPSJ4bXAuaWlkOjJFQzQ2RTM5QTRGMTExRUM4MkMyRTAyNEFENkZDRUQwIiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjJFQzQ2RTNBQTRGMTExRUM4MkMyRTAyNEFENkZDRUQwIi8+IDwvcmRmOkRlc2Ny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" width="72" height="72" alt="STQC Certified Quality Website" class="certified-logo">
+    <span class="certified-text">Certified<br>Quality<br>Website</span>
+   </a>
+  </div>
+ </div>
+</div>
+  </footer><!-- End Footer -->
+
+</div>
+
+
+<!-- All India -->
+<div class="modal fade"
+     id="L_Chart_1_popup"
+     tabindex="-1"
+     role="dialog"
+     aria-labelledby="L_Chart_1_title">
+
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+
+            <!-- Modal Header -->
+            <div class="modal-header history_lrg modal-header-center">
+                
+                <button type="button"
+                        class="close modal-close-btn"
+                        data-dismiss="modal"
+                        aria-label="Close Login Menu">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+
+                <h3 class="modal-title custom-font text-center"
+                    id="L_Chart_1_title">
+                    <span id="MLT00666">LOGIN MENU</span>
+                </h3>
+
+            </div>
+
+			<div class="modal-body">
+			
+                <!-- ------------------------------------------------- -->
+               
+					<div class="row">
+						
+						
+							<div class="wrapper-right discom-area">
+							<div class="row p-2">
+							
+							<div class="col-12" style="margin:0px 0px 0px 0px">
+								<a href="https://npdms.gov.in" target="_blank" title="Opens in new tab">
+								<div class="card_new">
+								<div class="card3">
+								<div class="front3 front-com clearfix">
+								<div class="icon-left">
+								<img width="53" height="43" src="/resources/images/icon-5.png" alt="npdms login"/> </div>
+								<div class="info-block">
+								<h4 id="MLT00667">NPP - NPDMS</h4><br/><br/>
+								<div class="lead-list text-left"><ul><li><span id="MLT00668">Generation & Transmission Users</span> </li></ul></div>
+								</div>
+								</div>
+								</div>
+								</div>
+								</a>	
+								</div>
+								
+								
+								
+								
+						
+								</div>
+								
+								
+								
+								<div class="row p-2">
+								
+								
+									
+					
+								
+										<div class="col-md-6">
+								<a href="https://drips-cea.npp.gov.in" target="_blank" title="Opens in new tab">
+								<div class="card_new ">
+								<div class="card1 " >
+							
+								<div class="front4 front-com">
+								
+								<div class="icon-left"><img width="53" height="43" src="/resources/images/icon-5.png" alt="npp - drips" /></div>
+								<div class="info-block">
+								<h4 id="MLT00669">NPP - DRIPS </h4>
+								<div class="lead-list">
+								<ul>
+								<li><span id="MLT00670">Disaster Resource inventory For Power Sector</span></li>
+								</ul>
+								</div>
+								
+								</div>
+									
+								</div>
+						
+								</div>
+								</div>
+								</a>
+								 
+								</div>
+								
+								
+								<div class="col-md-6">
+										   
+								  <!--  <a href="https://npp.gov.in/login" target="_blank" title="Opens in new tab">  -->
+								   
+								   <a href="/login" target="_blank" title="Opens in new tab">  
+								   
+								   
+								   
+								     
+								<div class="card_new ">
+								<div class="card1 " >
+							
+								<div class="front5 front-com">
+								
+								<div class="icon-left"><img width="53" height="43" src="/resources/images/icon-5.png" alt="npp - Monitoring"/></div>
+								<div class="info-block">
+								<h4 id="MLT00673">NPP - Monitoring</h4>
+								<div class="lead-list">
+								<ul>
+								<li><span id="MLT00674">Dashboard for Thermal, Hydro & ISTS Projects</span></li>
+								</ul>
+								</div>
+								
+								</div>
+									
+								</div>
+						
+								</div>
+								</div>
+								</a>
+								 
+								</div>
+								
+								</div>
+								
+							  
+							</div>
+						
+					</div>
+				
+                <!-- ------------------------------------------------- -->
+			
+			</div>
+			   <div class="modal-footer">
+                <button type="button"
+                        class="btn btn-danger"
+                        data-dismiss="modal">
+                    <i class="fa fa-arrow-left"></i>
+                    <span id="MLT00675">Close</span>
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="MLT00721" style="display:none;">This link is an external link, National Power Portal is not responsible for the content and reliability of the link.</div>
+ <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+   
+   function openPopUp() 
+   { 
+	   $('#L_Chart_1_popup').modal('show');
+     	//$('#L_Chart_1_popup').modal(); 
+   } 
+   
+   function closeLoginPopup()
+   {
+	   $('#L_Chart_1_popup').modal('hide');
+   }
+   
+   function closePopup()
+   {
+ 	  $("#b").show();
+   }
+   
+	  
+   function handleClick(event, url) {
+	    // Stop the link from refreshing the page
+	    event.preventDefault();
+
+	    const msg = $("#MLT00721").text().trim();
+	    const ok = confirm(msg);
+
+	    if (!ok) {
+	        return false;  // User canceled â do nothing
+	    }
+
+	    // Open external site
+	    window.open(url, "_blank");
+	    return false;
+	}
+
+   </script>     
+   
+   <script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+  // Simulated dynamic variable (replace this with your real dynamic assignment)
+  var textNpp = ''; // try "" or null to test the other condition
+
+
+  
+  function closePopup() {
+    document.getElementById('b').style.display = 'none';
+  }
+</script>
+<script nonce="zA/8xigRa7ZtL3PSZ9hC6g==">
+(function () {
+    function bindCspHandlers() {
+        document.querySelectorAll("[data-csp-handler-cac2b282a424]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Help - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-a9447844bc99]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    setLanguage();
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("change", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-8d9d262891f5]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://www.youtube.com/@centralelectricityauthorit4580')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-82675f106250]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://x.com/CEA_India')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-3ae3917a5af6]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://nationalsurpluspower.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-f26d70708a9c]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','National Power Portal | India')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-d57dc31da199]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','About Us - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-58334a9d985a]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'http://ujala.gov.in')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-330f753b79db]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'http://meritindia.in')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-d69e7e49cf4d]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://rdss.powermin.gov.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-fc6bc290ea9f]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://nfms.powermin.gov.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-585b36e2fd14]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://nationalsurpluspower.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-261a0e35dd00]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Dashboard - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-54760d0e7b53]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Reports - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-86397e92329f]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Gallery - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-c1defa1e67a0]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://www.india.gov.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-76262d409d2a]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://powermin.gov.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-49fad4ef10d5]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://cea.nic.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-992ea656ee77]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://www.mygov.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-e50514d47d67]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://swachhbharatmission.ddws.gov.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-fcc376f4157c]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    handleClick(event,'https://www.digitalindia.gov.in/')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-5dd16cbe1692]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Sitemap - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-5404ef1fc650]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Important Links - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-3de2c71be5e2]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Contact Us - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-d0565368f1d2]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Disclaimer - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-8ea6f69b081f]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Feedback - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-06d0fa5939ab]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Website policy and help - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+        document.querySelectorAll("[data-csp-handler-925def0cec93]").forEach(function (element) {
+            var listener = function (event) {
+                var result = (function (event) {
+                    localStorage.setItem('pageTitle','Web Information Manager - National Power Portal')
+                }).call(this, event);
+                if (result === false) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                }
+            };
+            element.addEventListener("click", listener);
+        });
+    }
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", bindCspHandlers);
+    } else {
+        bindCspHandlers();
+    }
+}());
+</script>
+</body>
+</html>
+
+
+
+    
+    

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>404 - Page Not Found</title>
+    <link rel="stylesheet" href="/css/style.css;jsessionid=C56B713941AEFAA1EF56630BCE5DBCBE">
+</head>
+<body>
+
+  
+   <div class="cea-err-page">
+    <div class="cea-err-box">
+      <h1 class="cea-err-title">Page Not Found</h1>
+      <p class="cea-err-text">
+       The page you are looking for does not exist or has been moved.
+      </p>
+      <a class="cea-err-btn" href="/;jsessionid=C56B713941AEFAA1EF56630BCE5DBCBE">Go to Home</a>
+    </div>
+  </div>
+</body>
+</html>

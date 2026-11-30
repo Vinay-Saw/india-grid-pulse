@@ -1,0 +1,274 @@
+{
+  "dns": {
+    "report.grid-india.in": {
+      "system": "ERR gaierror: [Errno -2] Name or service not known",
+      "google": "ERR NXDOMAIN: The DNS query name does not exist: report.grid-india.in.",
+      "cloudflare": "ERR NXDOMAIN: The DNS query name does not exist: report.grid-india.in.",
+      "quad9": "ERR NXDOMAIN: The DNS query name does not exist: report.grid-india.in."
+    },
+    "webcdn.grid-india.in": {
+      "system": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "google": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "cloudflare": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "quad9": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ]
+    },
+    "grid-india.in": {
+      "system": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "google": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "cloudflare": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "quad9": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ]
+    },
+    "www.grid-india.in": {
+      "system": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "google": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "cloudflare": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "quad9": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ]
+    },
+    "webapi.grid-india.in": {
+      "system": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "google": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "cloudflare": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ],
+      "quad9": [
+        "150.107.103.38",
+        "220.158.184.230"
+      ]
+    },
+    "posoco.in": {
+      "system": "ERR gaierror: [Errno -5] No address associated with hostname",
+      "google": "ERR NoAnswer: The DNS response does not contain an answer to the question: posoco.in. IN A",
+      "cloudflare": "ERR NoAnswer: The DNS response does not contain an answer to the question: posoco.in. IN A",
+      "quad9": "ERR NoAnswer: The DNS response does not contain an answer to the question: posoco.in. IN A"
+    },
+    "cea.nic.in": {
+      "system": [
+        "45.127.74.41"
+      ],
+      "google": [
+        "45.127.74.41"
+      ],
+      "cloudflare": [
+        "45.127.74.41"
+      ],
+      "quad9": [
+        "45.127.74.41"
+      ]
+    },
+    "npp.gov.in": {
+      "system": [
+        "45.127.74.236"
+      ],
+      "google": [
+        "45.127.74.236"
+      ],
+      "cloudflare": [
+        "45.127.74.236"
+      ],
+      "quad9": [
+        "45.127.74.236"
+      ]
+    },
+    "vidyutpravah.in": {
+      "system": [
+        "150.107.103.16",
+        "220.158.184.216"
+      ],
+      "google": [
+        "150.107.103.16",
+        "220.158.184.216"
+      ],
+      "cloudflare": [
+        "150.107.103.16",
+        "220.158.184.216"
+      ],
+      "quad9": [
+        "150.107.103.16",
+        "220.158.184.216"
+      ]
+    },
+    "meritindia.in": {
+      "system": [
+        "150.107.103.16",
+        "220.158.184.208"
+      ],
+      "google": [
+        "150.107.103.16",
+        "220.158.184.208"
+      ],
+      "cloudflare": [
+        "150.107.103.16",
+        "220.158.184.208"
+      ],
+      "quad9": [
+        "150.107.103.16",
+        "220.158.184.208"
+      ]
+    }
+  },
+  "http": [
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.47,
+      "url": "https://webcdn.grid-india.in/?list-type=2&prefix=files/grdw/2026/11/27.11.26_NLDC_PSP"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.46,
+      "url": "https://webcdn.grid-india.in/?list-type=2&prefix=files/grdw/2026/11/27.11.26_NLDC_PSP",
+      "via_ip": "150.107.103.38",
+      "resolver": "8.8.8.8"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.46,
+      "url": "https://webcdn.grid-india.in/?list-type=2&prefix=files/grdw/2026/11/"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.49,
+      "url": "https://webcdn.grid-india.in/?list-type=2&prefix=files/grdw/2026/11/",
+      "via_ip": "150.107.103.38",
+      "resolver": "8.8.8.8"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.47,
+      "url": "https://grid-india.in/"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.46,
+      "url": "https://grid-india.in/",
+      "via_ip": "150.107.103.38",
+      "resolver": "8.8.8.8"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.48,
+      "url": "https://www.grid-india.in/"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.47,
+      "url": "https://www.grid-india.in/",
+      "via_ip": "150.107.103.38",
+      "resolver": "8.8.8.8"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.47,
+      "url": "https://grid-india.in/en/reports/daily-psp-report"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.49,
+      "url": "https://grid-india.in/en/reports/daily-psp-report",
+      "via_ip": "150.107.103.38",
+      "resolver": "8.8.8.8"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: HTTPSConnectionPool(host='posoco.in', port=443): Max retries exceeded with url: /en/reports/daily-reports/ (Caused by NameResolutionError(\"HTTPSConnection(host='posoco.in', port=443): Failed to resolve 'posoco.in' ([Errno -5] No address associated with hostname)\"))",
+      "seconds": 0.0,
+      "url": "https://posoco.in/en/reports/daily-reports/"
+    },
+    {
+      "status": 404,
+      "type": "text/html;charset=UTF-8",
+      "bytes": 582,
+      "seconds": 0.76,
+      "final_url": "https://cea.nic.in/daily-renewable-generation-report/?lang=en",
+      "url": "https://cea.nic.in/daily-renewable-generation-report/?lang=en"
+    },
+    {
+      "status": 404,
+      "type": "text/html;charset=UTF-8",
+      "bytes": 582,
+      "seconds": 0.71,
+      "final_url": "https://cea.nic.in/daily-generation-report/?lang=en",
+      "url": "https://cea.nic.in/daily-generation-report/?lang=en"
+    },
+    {
+      "status": 200,
+      "type": "text/html;charset=UTF-8",
+      "bytes": 92953,
+      "seconds": 2.64,
+      "final_url": "https://npp.gov.in/landing-home",
+      "url": "https://npp.gov.in/"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.47,
+      "url": "https://vidyutpravah.in/"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))",
+      "seconds": 0.49,
+      "url": "https://vidyutpravah.in/",
+      "via_ip": "150.107.103.16",
+      "resolver": "8.8.8.8"
+    },
+    {
+      "status": null,
+      "error": "ConnectionError: HTTPSConnectionPool(host='report.grid-india.in', port=443): Max retries exceeded with url: /ReportData/Daily%20Report/PSP%20Report/2023-2024/June%202023/07.06.23_NLDC_PSP.pdf (Caused by NameResolutionError(\"HTTPSConnection(host='report.grid-india.in', port=443): Failed to resolve 'r",
+      "seconds": 0.0,
+      "url": "https://report.grid-india.in/ReportData/Daily%20Report/PSP%20Report/2023-2024/June%202023/07.06.23_NLDC_PSP.pdf"
+    }
+  ]
+}

@@ -2,20 +2,29 @@
 -- 002_dims.sql : seed dimension tables (safe to re-run)
 
 -- ---------------------------------------------------------------- hubs
--- Coordinates are APPROXIMATE. Check each on a map, update lat/lon,
--- then set coords_verified = true. Capacity is left NULL on purpose:
--- fill it from MNRE / SECI / developer sources with capacity_source + capacity_as_of.
+-- Coordinates: each park's representative point from its Wikipedia infobox
+-- (checked 30 Nov 2026). Parks span several km, which is within one
+-- Open-Meteo grid cell. Capacity is left NULL on purpose: fill it from
+-- MNRE / SECI / developer sources with capacity_source + capacity_as_of.
+--   1 https://en.wikipedia.org/wiki/Bhadla_Solar_Park
+--   2 https://en.wikipedia.org/wiki/Gujarat_Hybrid_Renewable_Energy_Park
+--   3 https://en.wikipedia.org/wiki/Gujarat_Solar_Park
+--   4 https://en.wikipedia.org/wiki/Pavagada_Solar_Park
+--   5 https://en.wikipedia.org/wiki/Kurnool_Ultra_Mega_Solar_Park
+--   6 https://en.wikipedia.org/wiki/Rewa_Ultra_Mega_Solar
+--   7 https://en.wikipedia.org/wiki/Muppandal_Wind_Farm
+--   8 https://en.wikipedia.org/wiki/Jaisalmer_Wind_Park
 
-INSERT INTO core.dim_energy_hub (hub_id, hub_name, state, energy_type, lat, lon) VALUES
-    (1, 'Bhadla Solar Park',             'Rajasthan',      'solar',  27.5400, 71.9200),
-    (2, 'Khavda RE Park',                'Gujarat',        'hybrid', 23.9000, 69.7000),
-    (3, 'Charanka Solar Park',           'Gujarat',        'solar',  23.9000, 71.2000),
-    (4, 'Pavagada Solar Park',           'Karnataka',      'solar',  14.2500, 77.4000),
-    (5, 'Kurnool Ultra Mega Solar Park', 'Andhra Pradesh', 'solar',  15.6800, 78.2800),
-    (6, 'Rewa Ultra Mega Solar',         'Madhya Pradesh', 'solar',  24.5300, 81.3000),
-    (7, 'Muppandal wind cluster',        'Tamil Nadu',     'wind',    8.2600, 77.5500),
-    (8, 'Jaisalmer wind cluster',        'Rajasthan',      'wind',   26.8000, 70.6000)
-ON CONFLICT (hub_id) DO NOTHING;   -- never overwrite coordinates/capacity you have verified
+INSERT INTO core.dim_energy_hub (hub_id, hub_name, state, energy_type, lat, lon, coords_verified) VALUES
+    (1, 'Bhadla Solar Park',             'Rajasthan',      'solar',  27.5397, 71.9153, true),
+    (2, 'Khavda RE Park',                'Gujarat',        'hybrid', 24.1170, 69.3500, true),
+    (3, 'Charanka Solar Park',           'Gujarat',        'solar',  23.9031, 71.2017, true),
+    (4, 'Pavagada Solar Park',           'Karnataka',      'solar',  14.2500, 77.4500, true),
+    (5, 'Kurnool Ultra Mega Solar Park', 'Andhra Pradesh', 'solar',  15.6815, 78.2837, true),
+    (6, 'Rewa Ultra Mega Solar',         'Madhya Pradesh', 'solar',  24.4802, 81.5744, true),
+    (7, 'Muppandal wind cluster',        'Tamil Nadu',     'wind',    8.2500, 77.5900, true),
+    (8, 'Jaisalmer wind cluster',        'Rajasthan',      'wind',   26.9200, 70.9000, true)
+ON CONFLICT (hub_id) DO NOTHING;   -- never overwrite coordinates/capacity edited in the database
 
 -- ---------------------------------------------------------------- states / UTs by grid region
 -- psp_name is filled on Day 3 once the PSP report's exact spellings are known.

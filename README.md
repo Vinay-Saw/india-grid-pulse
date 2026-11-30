@@ -85,7 +85,7 @@ python -m scripts.setup_db
 ## Notes
 
 - Hub output figures are **weather-based estimates**, not metered generation.
-- Hub coordinates are approximate until marked `coords_verified = true`.
+- Hub coordinates are each park's representative point from its Wikipedia infobox (sources listed in `sql/002_dims.sql`).
 - Weather data by [Open-Meteo.com](https://open-meteo.com/) (CC BY 4.0). Grid data from Grid-India daily Power Supply Position reports.
 
 ## License

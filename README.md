@@ -5,7 +5,7 @@ A self-running data pipeline that tracks **solar and wind potential at 8 of Indi
 [![Tests](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml)
 [![Daily ETL](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml)
 
-> Status: **Day 3 — weather and Grid-India data loading daily.** Rollups and the dashboard are in progress (see [Roadmap](#roadmap)).
+> Status: **Day 4 — summaries, 5-year retention and data-quality checks live.** Dashboard next (see [Roadmap](#roadmap)).
 
 ## Architecture
 
@@ -54,6 +54,18 @@ Grid-India publishes a daily **Power Supply Position (PSP)** spreadsheet: demand
 - **Parser:** label-based, not position-based, so it handles the layout drift between 2023 and 2026 reports (tested on both, `tests/fixtures/psp/`).
 - **Names change over time** ("Railways_NR ISTS" became "Bulk Consumer_NR ISTS"; DD and DNH merged in June 2022; J&K and Ladakh are one line). Names resolve through `core.dim_state_alias`. An unknown entity is added automatically with the region of the row above it, and is logged.
 
+## Transform, retention and data quality
+
+The daily run ends with three steps, all logged to `ops.etl_run_log`:
+
+1. **Summaries** (`pipeline.transform`, SQL in `sql/005_transform.sql`). `mart.refresh_agg_daily_hub()` turns hourly weather into a daily row per hub with **estimated MWh** = Σ hourly capacity factor × the capacity **in effect that day** (`core.hub_capacity`, sourced, e.g. Khavda 551 MW in Feb 2024 → 9.5 GW in Jul 2026). `mart.refresh_agg_monthly_grid_state()` builds monthly state totals. Both are incremental: they only re-summarise days or months whose detail rows changed, so any backfill is picked up automatically. `--full` rebuilds everything.
+2. **Retention** (`pipeline.retention`). Rows older than 5 years are written to `archive/<table>/<YYYY-MM>.csv.gz` and committed to this repo, then deleted from Neon, but only when the summary matches the detail (same hour or day count) and the archive file holds exactly the same rows. Weather expires by whole day, state rows by whole month, so a summary is never rebuilt from partly deleted data.
+3. **Data-quality checks** (`ops.run_dq_checks()`, logged to `ops.dq_check_log`): weather freshness and completeness, physical value ranges, grid freshness, regions summing to the All-India total, plausible peak demand, every day summarised, states per day. Any `fail` turns the workflow red (GitHub emails the owner); `warn` does not.
+
+**Wind calibration.** The generic power curve on ERA5 100 m wind under-reads real turbines, so daily MWh uses `wind_cf_scale = 1.80` (`core.model_param`), chosen so the 5-year mean across the two wind hubs matches India's 2024 wind capacity factor (≈ 21.5%: 90.73 TWh from 48.16 GW). Hourly rows keep the raw, unscaled proxy.
+
+**Known limitation.** North-west wind speeds in the weather data fall about 15–20% between FY2022-23 and FY2025-26 (Jaisalmer, Bhadla, Khavda; southern Muppandal is stable). Reported Northern-region wind generation also dipped in FY2024-25, so part of it is real, but the cubic power curve amplifies it near cut-in speed: Jaisalmer's estimated capacity factor drops from 21% to 8%. Treat wind estimates as an index of conditions, not metered output.
+
 ## Data model
 
 | Schema | Table | Grain |
@@ -64,21 +76,23 @@ Grid-India publishes a daily **Power Supply Position (PSP)** spreadsheet: demand
 | core | `dim_date` | day, 2020–2035 (Indian FY, IMD season) |
 | hot | `fact_hourly_hub_weather` | hub × hour |
 | hot | `fact_daily_grid_state` | state / grid entity × day |
-| mart | `agg_daily_hub` | hub × day |
+| mart | `agg_daily_hub` | hub × day: weather, capacity in effect, estimated MWh |
 | mart | `agg_daily_grid_india` | day (from Dec 2018) |
 | mart | `agg_daily_grid_region` | region × day (from Dec 2018) |
 | mart | `agg_monthly_grid_state` | state × month |
-| ops | `etl_run_log` | pipeline run |
+| core | `hub_capacity`, `model_param` | installed MW over time (sourced); model constants |
+| ops | `etl_run_log`, `dq_check_log` | pipeline runs; data-quality results |
 
 ## Repository layout
 
 ```
 .github/workflows/   etl_daily (06:17 IST), weather_backfill, grid_backfill, db_setup, tests
-pipeline/            config, db helpers, extract_weather, extract_grid (rollup, retention coming)
+pipeline/            extract_weather, extract_grid, transform, retention, quality_checks
 tests/               pytest suite (runs against a throwaway Postgres in CI)
 scripts/setup_db.py  Applies every file in sql/ in order (safe to re-run)
-sql/                 001 schemas, 002 dimension seeds, 003 capacity-factor columns, 004 grid
-archive/hourly/      Monthly CSV.gz backups written before any purge
+sql/                 001 schemas, 002 seeds, 003 capacity factor, 004 grid, 005 summaries + checks
+archive/             hourly/ and grid_state/ monthly CSV.gz, written before any purge
+heartbeat.json       last successful daily run (also keeps the schedule alive)
 ```
 
 ## Setup
@@ -107,7 +121,7 @@ TEST_DATABASE_URL=postgresql://... python -m pytest
 - [x] Day 1 — schemas, dimension tables, hub list, date dimension
 - [x] Day 2 — Open-Meteo extractor + 5-year backfill
 - [x] Day 3 — Grid-India PSP parser + backfill (mirror now; direct download from an India server next)
-- [ ] Day 4 — rollup, retention, quality checks
+- [x] Day 4 — rollup, retention, quality checks
 - [ ] Day 5 — scheduled GitHub Actions pipeline
 - [ ] Day 6 — Looker Studio dashboard
 - [ ] Day 7 — write-up and screenshots

@@ -3,6 +3,9 @@ name: Tests
 # Runs the test suite against a throwaway Postgres on every push and pull request.
 on:
   push:
+    paths-ignore:
+      - "archive/**"
+      - heartbeat.json
   pull_request:
 
 permissions:

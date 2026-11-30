@@ -1,15 +1,17 @@
 name: Daily ETL
 
-# Runs every morning. GitHub cron is in UTC: 00:47 UTC = 06:17 IST.
-# Steps are added as the pipeline grows (grid data on Day 3, rollup and
-# retention on Day 4).
+# Every morning at 00:47 UTC = 06:17 IST:
+#   extract (weather, grid) -> summarise -> archive expired rows to the repo
+#   -> purge them from Neon -> data-quality checks.
+# Each run commits heartbeat.json (and any new archive files), which also
+# keeps the repo active so GitHub never pauses this schedule (60-day rule).
 on:
   schedule:
     - cron: "47 0 * * *"
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: neon-writes
@@ -18,7 +20,7 @@ concurrency:
 jobs:
   etl:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
     steps:
@@ -31,6 +33,9 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Apply schema changes (safe to re-run)
+        run: python -m scripts.setup_db
+
       - name: Weather - recent hours (forecast) + ERA5 refresh
         run: python -m pipeline.extract_weather daily
 
@@ -39,3 +44,38 @@ jobs:
       - name: Grid - PSP from the mirror (last 30 days)
         if: always()
         run: python -m pipeline.extract_grid mirror --since "$(date -u -d '30 days ago' +%F)"
+
+      - name: Summaries - daily hub, monthly state
+        if: always()
+        run: python -m pipeline.transform
+
+      - name: Retention - archive rows older than 5 years
+        id: archive
+        if: always()
+        run: python -m pipeline.retention archive
+
+      - name: Commit archive files and heartbeat
+        id: commit
+        if: always() && steps.archive.outcome == 'success'
+        run: |
+          cat > heartbeat.json <<EOF
+          {"last_run_utc": "$(date -u +%Y-%m-%dT%H:%M:%SZ)", "run_id": "${{ github.run_id }}", "commit": "${{ github.sha }}"}
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add archive heartbeat.json
+          git commit -qm "Daily ETL: heartbeat and archive ($(date -u +%F))" || exit 0
+          for attempt in 1 2 3; do
+            git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0
+            sleep 10
+          done
+          exit 1
+
+      # Only after the archive is safely in the repo.
+      - name: Retention - purge archived, summarised rows from Neon
+        if: always() && steps.commit.outcome == 'success'
+        run: python -m pipeline.retention purge
+
+      - name: Data-quality checks
+        if: always()
+        run: python -m pipeline.quality_checks

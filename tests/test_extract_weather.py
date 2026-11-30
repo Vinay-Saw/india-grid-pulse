@@ -92,6 +92,12 @@ def test_forecast_wind_is_mean_of_80m_and_120m():
     assert [r[6] for r in ew.parse_payload(p, 1, "forecast")] == [7.0, 7.0]   # falls back to 80 m
 
 
+def test_daily_windows_leave_no_gap():
+    # newest archive day = today - ARCHIVE_DELAY_DAYS; oldest forecast day = today - FORECAST_PAST_DAYS
+    assert config.FORECAST_PAST_DAYS >= config.ARCHIVE_DELAY_DAYS
+    assert config.ARCHIVE_REFRESH_FROM_DAYS_AGO > config.ARCHIVE_DELAY_DAYS
+
+
 def test_year_chunks_split_on_calendar_year():
     chunks = ew.year_chunks(date(2021, 11, 30), date(2023, 2, 1))
     assert chunks == [

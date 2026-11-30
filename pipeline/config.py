@@ -63,8 +63,11 @@ ARCHIVE_DELAY_DAYS = 6
 # Each daily run re-pulls this window from the archive so ERA5 replaces
 # the forecast-model values loaded earlier (history stays one consistent source).
 ARCHIVE_REFRESH_FROM_DAYS_AGO = 14
-# Daily run: how many past days to take from the forecast API.
-FORECAST_PAST_DAYS = 2
+# Daily run: how many past days to take from the forecast API. Must reach
+# further back than ARCHIVE_DELAY_DAYS, otherwise the days between "newest
+# ERA5 day" and "oldest forecast day" are never loaded (first run left a
+# 72-hour gap with 2). Overlap is harmless: ERA5 rows win on upsert.
+FORECAST_PAST_DAYS = ARCHIVE_DELAY_DAYS + 1
 
 # Rate limits (free tier): < 600 calls/min, 5,000/hour, 10,000/day, where a
 # request for more than 2 weeks at one location counts as several calls.

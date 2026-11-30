@@ -40,7 +40,7 @@ flowchart LR
 ## Weather pipeline
 
 - **Backfill:** 5 years of hourly ERA5 reanalysis from the Open-Meteo archive, one request per hub per calendar year (about 40 requests, paced to stay well inside the free-tier rate limits). Chunks already loaded are skipped, so a re-run resumes where it stopped.
-- **Daily run:** the last 2 days and today's finished hours from the forecast API, plus a re-pull of days 14 to 6 ago from the archive. ERA5 rows always replace forecast rows, so history ends up as one consistent source (`source` column).
+- **Daily run:** the last 7 days and today's finished hours from the forecast API (one day further back than the ~6-day ERA5 delay, so no gap), plus a re-pull of days 14 to 6 ago from the archive. ERA5 rows always replace forecast rows, so history ends up as one consistent source (`source` column).
 - **Wind at 100 m:** read directly from ERA5. The forecast API has no 100 m level, so the daily value is the mean of 80 m and 120 m.
 - **Output proxy:** each hour stores a capacity factor (0 to 1), not MW. Solar = GHI / 1000 W/m² × 0.80 performance ratio. Wind = a generic power curve (cut-in 3 m/s, rated 12 m/s, cut-out 25 m/s). MW is computed later as capacity factor × the capacity installed on that date, because capacity changes over time (Khavda grew from zero within the window).
 

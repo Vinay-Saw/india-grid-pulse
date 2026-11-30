@@ -33,3 +33,9 @@ jobs:
 
       - name: Weather - recent hours (forecast) + ERA5 refresh
         run: python -m pipeline.extract_weather daily
+
+      # Grid-India refuses connections from GitHub, so GitHub only follows the
+      # public mirror. The India server loads reports directly (they take precedence).
+      - name: Grid - PSP from the mirror (last 30 days)
+        if: always()
+        run: python -m pipeline.extract_grid mirror --since "$(date -u -d '30 days ago' +%F)"

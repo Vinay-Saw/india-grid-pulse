@@ -77,6 +77,22 @@ FORECAST_PAUSE_SECONDS = 1
 HTTP_TIMEOUT_SECONDS = 120
 HTTP_USER_AGENT = "india-grid-pulse/1.0 (portfolio project; github.com/Vinay-Saw/india-grid-pulse)"
 
+# --- Grid-India daily Power Supply Position (PSP) ---------------------------
+# Grid-India's servers refuse connections from outside India (GitHub's runners
+# included), so there are two sources:
+#   "grid-india"  - the report downloaded directly, from a server in India
+#   "mirror"      - the same reports, parsed into CSV by the MIT-licensed
+#                   Grid-Sentinel project on GitHub (history + fallback)
+# Direct rows always take precedence over mirror rows.
+GRID_SOURCE_DIRECT = "grid-india"
+GRID_SOURCE_MIRROR = "mirror:grid-sentinel"
+GRID_MIRROR_REPO = "HalcyonVector/Grid-Sentinel"
+GRID_MIRROR_DAILY_CSV = "Dataset/study1_daily.csv"
+GRID_MIRROR_STATES_CSV = "Dataset/study3_states.csv"
+GRID_HISTORY_START = "2018-01-01"     # All-India / region summaries are kept forever
+GRID_CDN_BASE = "https://webcdn.grid-india.in"
+GRID_DIRECT_LOOKBACK_DAYS = 7         # direct mode re-checks the last N days
+
 # --- Output estimate (labelled proxy, not metered generation) --------------
 SOLAR_PERFORMANCE_RATIO = 0.80
 WIND_CUT_IN_MS = 3.0

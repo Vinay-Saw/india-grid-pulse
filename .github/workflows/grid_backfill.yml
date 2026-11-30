@@ -1,0 +1,55 @@
+name: Grid backfill
+
+# Loads Grid-India PSP history from the public Grid-Sentinel mirror:
+# All-India and regional daily figures since 2018 (kept forever) and
+# state-level figures for the last 5 years. Takes about a minute and is
+# safe to re-run. Ran once automatically when this file was added;
+# afterwards run it manually from the Actions tab.
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/grid_backfill.yml
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "Load from this date YYYY-MM-DD (blank = 2018-01-01)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: neon-writes
+  cancel-in-progress: false
+
+jobs:
+  backfill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Apply schema changes (safe to re-run)
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+        run: python -m scripts.setup_db
+
+      - name: Load grid history from the mirror
+        env:
+          NEON_DATABASE_URL: ${{ secrets.NEON_DATABASE_URL }}
+          SINCE: ${{ inputs.since }}
+        run: |
+          if [ -n "$SINCE" ]; then
+            python -m pipeline.extract_grid mirror --since "$SINCE"
+          else
+            python -m pipeline.extract_grid mirror
+          fi

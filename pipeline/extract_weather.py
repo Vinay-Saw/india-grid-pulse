@@ -175,6 +175,7 @@ def upsert_rows(conn, rows: list[tuple]) -> int:
             "CREATE TEMP TABLE IF NOT EXISTS stage_weather "
             "(LIKE hot.fact_hourly_hub_weather INCLUDING DEFAULTS) ON COMMIT DELETE ROWS"
         )
+        cur.execute("TRUNCATE stage_weather")   # may hold rows from an earlier load in this transaction
         with cur.copy(f"COPY stage_weather ({', '.join(COLUMNS)}) FROM STDIN") as copy:
             for row in rows:
                 copy.write_row(row)

@@ -95,7 +95,7 @@ SELECT
         WHEN EXTRACT(month FROM d) IN (6, 7, 8, 9)    THEN 'Monsoon'
         ELSE 'Post-monsoon'
     END
-FROM generate_series(date '2020-01-01', date '2035-12-31', interval '1 day') AS d
+FROM generate_series(date '2018-01-01', date '2035-12-31', interval '1 day') AS d
 CROSS JOIN LATERAL (
     SELECT (EXTRACT(year FROM d)::int - CASE WHEN EXTRACT(month FROM d) < 4 THEN 1 ELSE 0 END)::smallint AS start_year
 ) AS fy

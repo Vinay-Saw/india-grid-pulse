@@ -62,8 +62,9 @@ CREATE TABLE IF NOT EXISTS hot.fact_hourly_hub_weather (
     cloud_pct      real,
     temp_c         real,
     wind_100m_ms   real,
-    est_solar_mw   real,
-    est_wind_mw    real,
+    solar_cf       real,        -- weather-based capacity-factor proxy, 0-1
+    wind_cf        real,        -- weather-based capacity-factor proxy, 0-1
+    source         text NOT NULL DEFAULT 'forecast',   -- 'archive' (ERA5 reanalysis) or 'forecast'
     loaded_at      timestamptz NOT NULL DEFAULT now(),
     PRIMARY KEY (hub_id, ts_ist)
 );

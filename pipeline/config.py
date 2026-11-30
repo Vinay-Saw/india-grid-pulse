@@ -38,13 +38,41 @@ def database_url() -> str:
 # --- Open-Meteo (non-commercial free API, CC BY 4.0 attribution) -------------
 OPEN_METEO_FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 OPEN_METEO_ARCHIVE_URL = "https://archive-api.open-meteo.com/v1/archive"
-OPEN_METEO_HOURLY_VARS = [
-    "shortwave_radiation",        # GHI, W/m2
+_COMMON_VARS = [
+    "shortwave_radiation",        # GHI, W/m2 (mean of the preceding hour)
     "direct_normal_irradiance",   # DNI, W/m2
     "cloud_cover",                # %
     "temperature_2m",             # deg C
-    "wind_speed_100m",            # m/s (with wind_speed_unit=ms)
 ]
+# The archive (ERA5) has wind at 100 m. The forecast API has no 100 m level,
+# only 80 m and 120 m, so their mean is used as the 100 m value (linear
+# interpolation at the midpoint).
+OPEN_METEO_ARCHIVE_VARS = _COMMON_VARS + ["wind_speed_100m"]
+OPEN_METEO_FORECAST_VARS = _COMMON_VARS + ["wind_speed_80m", "wind_speed_120m"]
+# Map Open-Meteo variable names to our column names.
+OPEN_METEO_VAR_TO_COLUMN = {
+    "shortwave_radiation": "ghi_wm2",
+    "direct_normal_irradiance": "dni_wm2",
+    "cloud_cover": "cloud_pct",
+    "temperature_2m": "temp_c",
+    "wind_speed_100m": "wind_100m_ms",
+}
+
+# ERA5 reanalysis in the archive API lags real time by about 5 days.
+ARCHIVE_DELAY_DAYS = 6
+# Each daily run re-pulls this window from the archive so ERA5 replaces
+# the forecast-model values loaded earlier (history stays one consistent source).
+ARCHIVE_REFRESH_FROM_DAYS_AGO = 14
+# Daily run: how many past days to take from the forecast API.
+FORECAST_PAST_DAYS = 2
+
+# Rate limits (free tier): < 600 calls/min, 5,000/hour, 10,000/day, where a
+# request for more than 2 weeks at one location counts as several calls.
+# One location-year is ~26 calls, so pause between archive requests.
+ARCHIVE_PAUSE_SECONDS = 4
+FORECAST_PAUSE_SECONDS = 1
+HTTP_TIMEOUT_SECONDS = 120
+HTTP_USER_AGENT = "india-grid-pulse/1.0 (portfolio project; github.com/Vinay-Saw/india-grid-pulse)"
 
 # --- Output estimate (labelled proxy, not metered generation) --------------
 SOLAR_PERFORMANCE_RATIO = 0.80

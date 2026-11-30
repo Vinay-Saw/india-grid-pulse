@@ -2,7 +2,10 @@
 
 A self-running data pipeline that tracks **solar and wind potential at 8 of India's largest renewable-energy hubs** and compares it with **Grid-India's daily power demand and generation**. It refreshes every morning and runs entirely on free tiers.
 
-> Status: **Day 1 — database foundations.** The daily pipeline and dashboard are in progress (see [Roadmap](#roadmap)).
+[![Tests](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml)
+[![Daily ETL](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml)
+
+> Status: **Day 2 — hourly weather pipeline live.** Grid data and the dashboard are in progress (see [Roadmap](#roadmap)).
 
 ## Architecture
 
@@ -34,6 +37,13 @@ flowchart LR
 - Each run re-summarises the last 3 days. Detail older than 5 years is archived to `archive/hourly/` and then deleted, **only if its summary is complete** (at least 20 of 24 hours present).
 - Every load is an upsert, so any run can be repeated safely.
 
+## Weather pipeline
+
+- **Backfill:** 5 years of hourly ERA5 reanalysis from the Open-Meteo archive, one request per hub per calendar year (about 40 requests, paced to stay well inside the free-tier rate limits). Chunks already loaded are skipped, so a re-run resumes where it stopped.
+- **Daily run:** the last 2 days and today's finished hours from the forecast API, plus a re-pull of days 14 to 6 ago from the archive. ERA5 rows always replace forecast rows, so history ends up as one consistent source (`source` column).
+- **Wind at 100 m:** read directly from ERA5. The forecast API has no 100 m level, so the daily value is the mean of 80 m and 120 m.
+- **Output proxy:** each hour stores a capacity factor (0 to 1), not MW. Solar = GHI / 1000 W/m² × 0.80 performance ratio. Wind = a generic power curve (cut-in 3 m/s, rated 12 m/s, cut-out 25 m/s). MW is computed later as capacity factor × the capacity installed on that date, because capacity changes over time (Khavda grew from zero within the window).
+
 ## Data model
 
 | Schema | Table | Grain |
@@ -51,10 +61,11 @@ flowchart LR
 ## Repository layout
 
 ```
-.github/workflows/   GitHub Actions (db_setup.yml now; daily ETL on Day 5)
-pipeline/            Python package: config, database helpers, extract/load/rollup (coming)
+.github/workflows/   etl_daily (06:17 IST), weather_backfill, db_setup, tests
+pipeline/            config, db helpers, extract_weather (grid, rollup, retention coming)
+tests/               pytest suite (runs against a throwaway Postgres in CI)
 scripts/setup_db.py  Applies every file in sql/ in order (safe to re-run)
-sql/                 001_schemas.sql, 002_dims.sql, views later
+sql/                 001 schemas, 002 dimension seeds, 003 capacity-factor columns
 archive/hourly/      Monthly CSV.gz backups written before any purge
 ```
 
@@ -63,6 +74,8 @@ archive/hourly/      Monthly CSV.gz backups written before any purge
 1. Create a free [Neon](https://neon.com) project and copy its connection string.
 2. In this repo: **Settings → Secrets and variables → Actions → New repository secret**, name `NEON_DATABASE_URL`.
 3. **Actions → Database setup → Run workflow** to create all tables and seed the dimensions.
+4. **Actions → Weather backfill → Run workflow** (leave inputs blank) to load 5 years of hourly weather.
+5. The **Daily ETL** workflow then runs on its own every morning at 06:17 IST.
 
 Local run (optional):
 
@@ -70,12 +83,17 @@ Local run (optional):
 pip install -r requirements.txt
 cp .env.example .env        # paste your connection string
 python -m scripts.setup_db
+python -m pipeline.extract_weather daily
+
+# tests (needs a scratch Postgres with sql/*.sql applied)
+pip install -r requirements-dev.txt
+TEST_DATABASE_URL=postgresql://... python -m pytest
 ```
 
 ## Roadmap
 
 - [x] Day 1 — schemas, dimension tables, hub list, date dimension
-- [ ] Day 2 — Open-Meteo extractor + 5-year backfill
+- [x] Day 2 — Open-Meteo extractor + 5-year backfill
 - [ ] Day 3 — Grid-India PSP parser + backfill
 - [ ] Day 4 — rollup, retention, quality checks
 - [ ] Day 5 — scheduled GitHub Actions pipeline

@@ -1,0 +1,40 @@
+name: PSP probe
+
+# One-off check (Day 3): can GitHub's runners download Grid-India PSP
+# reports, and in which formats? Saves sample files to the `psp-samples`
+# branch so the parser can be built against real reports.
+on:
+  push:
+    branches: [main]
+    paths:
+      - scripts/psp_probe.py
+      - .github/workflows/psp_probe.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install requests
+
+      - run: python scripts/psp_probe.py
+
+      - name: Publish results to the psp-samples branch
+        run: |
+          cd probe_out
+          git init -q -b psp-samples
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "PSP probe results ($(date -u +%Y-%m-%dT%H:%MZ))"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" psp-samples

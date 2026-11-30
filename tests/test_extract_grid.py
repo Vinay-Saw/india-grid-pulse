@@ -160,3 +160,23 @@ def test_new_entity_gets_region_of_row_above_and_dd_dnh_are_summed(conn):
                       "WHERE state_code='DD'").fetchone()
     assert region == "Western"
     assert dd == (1200, 27)
+
+
+@needs_db
+def test_direct_mode_downloads_each_day_once(conn, monkeypatch):
+    calls = []
+    data = (FIXTURES / "22.11.26_NLDC_PSP.xls").read_bytes()
+
+    def fake_download(day):
+        calls.append(day)
+        return data if day == date(2026, 11, 22) else None    # 21st "not published"
+
+    monkeypatch.setattr(eg, "download_psp", fake_download)
+    monkeypatch.setattr(eg.time, "sleep", lambda s: None)
+    days = [date(2026, 11, 21), date(2026, 11, 22)]
+    _, note, missing = eg.run_direct(conn, days, date(2026, 11, 23))
+    assert calls == days and missing == [date(2026, 11, 21)]
+
+    calls.clear()
+    eg.run_direct(conn, days, date(2026, 11, 23))
+    assert calls == [date(2026, 11, 21)]                       # 22nd already loaded directly

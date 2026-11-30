@@ -489,9 +489,14 @@ def run_mirror(conn, since: date, today: date) -> tuple[int, str]:
     return written, note
 
 
-def run_direct(conn, days: list[date], today: date) -> tuple[int, str, list[date]]:
+def run_direct(conn, days: list[date], today: date, skip_loaded: bool = True) -> tuple[int, str, list[date]]:
     resolver = StateResolver(conn)
     written, loaded, missing = 0, [], []
+    if skip_loaded:   # days already loaded straight from Grid-India need no new download
+        have = {r[0] for r in conn.execute(
+            "SELECT report_date FROM mart.agg_daily_grid_india WHERE source = %s AND report_date = ANY(%s)",
+            (config.GRID_SOURCE_DIRECT, days)).fetchall()}
+        days = [d for d in days if d not in have]
     for d in days:
         data = download_psp(d)
         if data is None:
@@ -546,7 +551,7 @@ def main(argv: list[str] | None = None) -> int:
                 days = [args.date] if args.date else [
                     today - timedelta(days=i) for i in range(config.GRID_DIRECT_LOOKBACK_DAYS, 0, -1)
                 ]
-                written, note, missing = run_direct(conn, days, today)
+                written, note, missing = run_direct(conn, days, today, skip_loaded=not args.date)
                 if today - timedelta(days=1) in missing:
                     status = "partial"   # yesterday's report not out yet; a later run picks it up
             else:

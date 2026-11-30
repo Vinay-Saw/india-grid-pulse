@@ -5,7 +5,7 @@ A self-running data pipeline that tracks **solar and wind potential at 8 of Indi
 [![Tests](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml)
 [![Daily ETL](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml)
 
-> Status: **Day 4 — summaries, 5-year retention and data-quality checks live.** Dashboard next (see [Roadmap](#roadmap)).
+> Status: **Day 6 — live dashboard.** Pipeline, 5-year retention, data-quality checks and a 3-page Data Studio (Looker Studio) report are running. See the [Dashboard](#dashboard) section.
 
 ## Architecture
 
@@ -66,6 +66,20 @@ The daily run ends with three steps, all logged to `ops.etl_run_log`:
 
 **Known limitation.** North-west wind speeds in the weather data fall about 15–20% between FY2022-23 and FY2025-26 (Jaisalmer, Bhadla, Khavda; southern Muppandal is stable). Reported Northern-region wind generation also dipped in FY2024-25, so part of it is real, but the cubic power curve amplifies it near cut-in speed: Jaisalmer's estimated capacity factor drops from 21% to 8%. Treat wind estimates as an index of conditions, not metered output.
 
+## Dashboard
+
+Built in Data Studio (formerly Looker Studio) on the `public.dash_*` views (`sql/006_views.sql`, `sql/007_dashboard_public.sql`). It connects as a **read-only role** (`looker_ro`: SELECT on the dashboard views only, no access to raw tables), and data freshness is 12 hours.
+
+| Page | What it shows |
+| --- | --- |
+| National pulse | Highest peak demand, energy met, renewable and solar share; daily peak demand with a 7-day average (window function); generation mix by financial year |
+| Renewable hubs | Map of the 8 hubs sized by installed capacity; capacity factor and stress days per hub; seasonality by IMD season; grid-stress alerts (hub-days below 70% of their trailing 30-day capacity factor) |
+| Model check & pipeline health | Weather-estimated wind at hub sites against Grid-India reported regional wind (monthly); the latest automated data-quality checks |
+
+![National pulse](docs/img/dashboard-national.jpg)
+![Renewable hubs](docs/img/dashboard-hubs.jpg)
+![Model check and pipeline health](docs/img/dashboard-model-check.jpg)
+
 ## Data model
 
 | Schema | Table | Grain |
@@ -122,8 +136,8 @@ TEST_DATABASE_URL=postgresql://... python -m pytest
 - [x] Day 2 — Open-Meteo extractor + 5-year backfill
 - [x] Day 3 — Grid-India PSP parser + backfill (mirror now; direct download from an India server next)
 - [x] Day 4 — rollup, retention, quality checks
-- [ ] Day 5 — scheduled GitHub Actions pipeline
-- [ ] Day 6 — Looker Studio dashboard
+- [x] Day 5 — scheduled GitHub Actions pipeline
+- [x] Day 6 — Data Studio (Looker Studio) dashboard
 - [ ] Day 7 — write-up and screenshots
 
 ## Notes

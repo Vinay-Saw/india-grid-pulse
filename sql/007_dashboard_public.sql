@@ -2,7 +2,8 @@
 -- 007_dashboard_public.sql (safe to re-run)
 --
 -- Data Studio's PostgreSQL connector only lists the `public` schema, so the
--- dashboard reads `public.dash_*` views. Column names are the chart labels.
+-- dashboard reads `public.dash_*` views. Plain snake_case names: the PostgreSQL connector breaks on quoted
+-- names with spaces or brackets; readable labels are set in the report.
 -- The read-only role `looker_ro` (created via the Neon console/API, not here)
 -- can read these views and nothing else.
 
@@ -13,77 +14,77 @@ DROP VIEW IF EXISTS public.dash_hub_daily, public.dash_grid_daily, public.dash_g
     public.dash_pipeline_runs, public.dash_dq_latest, public.dash_data_freshness;
 
 CREATE VIEW public.dash_grid_daily AS
-SELECT report_date                       AS "Date",
-       fy_label                          AS "Financial year",
-       season                            AS "Season",
-       CASE WHEN max_demand_met_mw >= 50000 THEN max_demand_met_mw END AS "Peak demand met (MW)",
-       peak_7d_avg_mw                    AS "Peak demand, 7-day avg (MW)",
-       peak_shortage_mw                  AS "Peak shortage (MW)",
-       energy_met_mu                     AS "Energy met (MU)",
-       energy_shortage_mu                AS "Energy shortage (MU)",
-       coal_mu AS "Coal (MU)", hydro_mu AS "Hydro (MU)", nuclear_mu AS "Nuclear (MU)", gas_mu AS "Gas (MU)",
-       solar_mu AS "Solar (MU)", wind_mu AS "Wind (MU)", res_mu AS "Renewables (MU)",
-       total_gen_mu                      AS "Total generation (MU)",
-       freq_in_band_pct                  AS "Frequency in band (%)",
-       source                            AS "Source",
-       round((100 * res_share)::numeric, 2)   AS "Renewable share (%)",
-       round((100 * solar_share)::numeric, 2) AS "Solar share (%)",
-       round((100 * wind_share)::numeric, 2)  AS "Wind share (%)",
-       round((100 * coal_share)::numeric, 2)  AS "Coal share (%)"
+SELECT report_date                       AS date,
+       fy_label                          AS financial_year,
+       season                            AS season,
+       CASE WHEN max_demand_met_mw >= 50000 THEN max_demand_met_mw END AS peak_demand_met_mw,
+       peak_7d_avg_mw                    AS peak_demand_7d_avg_mw,
+       peak_shortage_mw                  AS peak_shortage_mw,
+       energy_met_mu                     AS energy_met_mu,
+       energy_shortage_mu                AS energy_shortage_mu,
+       coal_mu AS coal_mu, hydro_mu AS hydro_mu, nuclear_mu AS nuclear_mu, gas_mu AS gas_mu,
+       solar_mu AS solar_mu, wind_mu AS wind_mu, res_mu AS renewables_mu,
+       total_gen_mu                      AS total_generation_mu,
+       freq_in_band_pct                  AS frequency_in_band_pct,
+       source                            AS source,
+       round((100 * res_share)::numeric, 2)   AS renewable_share_pct,
+       round((100 * solar_share)::numeric, 2) AS solar_share_pct,
+       round((100 * wind_share)::numeric, 2)  AS wind_share_pct,
+       round((100 * coal_share)::numeric, 2)  AS coal_share_pct
 FROM mart.vw_grid_daily;
 
 CREATE VIEW public.dash_hub_daily AS
-SELECT day                     AS "Date",
-       fy_label                AS "Financial year",
-       season                  AS "Season",
-       month_name              AS "Month",
-       hub_name                AS "Hub",
-       state                   AS "State",
-       energy_type             AS "Type",
-       grid_region             AS "Grid region",
-       lat_lon                 AS "Location",
-       capacity_mw             AS "Capacity (MW)",
-       est_solar_mwh           AS "Est. solar (MWh)",
-       est_wind_mwh            AS "Est. wind (MWh)",
-       est_mwh                 AS "Est. output (MWh)",
-       capacity_factor         AS "Capacity factor",
-       avg_cf_30d              AS "30-day avg capacity factor",
-       cf_vs_30d               AS "Vs 30-day avg",
-       cf_zscore               AS "Z-score",
-       stress_flag::int        AS "Stress day",
-       avg_ghi_wm2             AS "Avg sunlight (W/m2)",
-       avg_wind_ms             AS "Avg wind at 100 m (m/s)"
+SELECT day                     AS date,
+       fy_label                AS financial_year,
+       season                  AS season,
+       month_name              AS month,
+       hub_name                AS hub,
+       state                   AS state,
+       energy_type             AS type,
+       grid_region             AS grid_region,
+       lat_lon                 AS location,
+       capacity_mw             AS capacity_mw,
+       est_solar_mwh           AS est_solar_mwh,
+       est_wind_mwh            AS est_wind_mwh,
+       est_mwh                 AS est_output_mwh,
+       capacity_factor         AS capacity_factor,
+       avg_cf_30d              AS avg_cf_30d,
+       cf_vs_30d               AS cf_vs_30d_avg,
+       cf_zscore               AS z_score,
+       stress_flag::int        AS stress_day,
+       avg_ghi_wm2             AS avg_sunlight_wm2,
+       avg_wind_ms             AS avg_wind_100m_ms
 FROM mart.vw_hub_daily;
 
 CREATE VIEW public.dash_proxy_vs_actual AS
-SELECT day                 AS "Date",
-       fy_label            AS "Financial year",
-       season              AS "Season",
-       region_name         AS "Region",
-       est_wind_gwh        AS "Est. wind at hubs (GWh)",
-       reported_wind_gwh   AS "Reported regional wind (GWh)",
-       est_solar_gwh       AS "Est. solar at hubs (GWh)",
-       reported_solar_gwh  AS "Reported regional solar (GWh)"
+SELECT day                 AS date,
+       fy_label            AS financial_year,
+       season              AS season,
+       region_name         AS region,
+       est_wind_gwh        AS est_wind_at_hubs_gwh,
+       reported_wind_gwh   AS reported_regional_wind_gwh,
+       est_solar_gwh       AS est_solar_at_hubs_gwh,
+       reported_solar_gwh  AS reported_regional_solar_gwh
 FROM mart.vw_proxy_vs_actual;
 
 CREATE VIEW public.dash_dq_latest AS
-SELECT check_name  AS "Check",
-       status      AS "Status",
-       observed    AS "Observed",
-       detail      AS "Detail",
-       run_at_ist  AS "Checked at (IST)"
+SELECT check_name  AS check_name,
+       status      AS status,
+       observed    AS observed,
+       detail      AS detail,
+       run_at_ist  AS checked_at_ist
 FROM ops.vw_latest_dq;
 
 CREATE VIEW public.dash_data_freshness AS
-SELECT dataset      AS "Dataset",
-       latest_date  AS "Latest date",
-       oldest_date  AS "Oldest date",
-       rows_held    AS "Rows held"
+SELECT dataset      AS dataset,
+       latest_date  AS latest_date,
+       oldest_date  AS oldest_date,
+       rows_held    AS rows_held
 FROM ops.vw_data_freshness;
 
 CREATE VIEW public.dash_pipeline_runs AS
-SELECT job AS "Job", status AS "Status", started_ist AS "Started (IST)", seconds AS "Seconds",
-       rows_loaded AS "Rows loaded", rows_deleted AS "Rows deleted", message AS "Message"
+SELECT job AS job, status AS status, started_ist AS started_ist, seconds AS seconds,
+       rows_loaded AS rows_loaded, rows_deleted AS rows_deleted, message AS message
 FROM ops.vw_latest_runs;
 
 DO $$

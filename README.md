@@ -149,7 +149,6 @@ pip install -r requirements-dev.txt
 TEST_DATABASE_URL=postgresql://... python -m pytest
 ```
 
-
 ## Notes
 
 - Hub output figures are **weather-based estimates**, not metered generation.

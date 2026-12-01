@@ -1,10 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 56">
+  <defs>
+    <linearGradient id="fade" x1="0" x2="1" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.12" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="0.88" stop-color="#fff" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="edges"><rect width="200" height="56" fill="url(#fade)"/></mask>
+  </defs>
   <!-- soft sun -->
   <circle cx="150" cy="17" r="9" fill="#FDE68A"/>
   <circle cx="150" cy="17" r="5.5" fill="#F59E0B" opacity="0.85"/>
-  <!-- hills -->
+  <!-- hills (edges faded so they blend into the header) -->
+  <g mask="url(#edges)">
   <path d="M0 56 C30 40 60 38 95 46 C125 52 150 36 200 40 L200 56 Z" fill="#CFE3FA"/>
   <path d="M40 56 C75 46 110 47 140 52 C160 55 180 50 200 49 L200 56 Z" fill="#B7D6F6"/>
+  </g>
   <!-- wind turbines: mdi:wind-turbine (Apache 2.0), scaled -->
   <g fill="#2478F2" transform="translate(14 4) scale(1.9)">
     <path d="m13.33 11.67l2.88 2.91c1.41-1.42 0-2.830 0-2.830l-1.49-1.51c.18-.38.28-.8.28-1.24c0-1.05-.54-1.970-1.36-2.5L15 2.110c-1.91-.58-2.500 1.330-2.500 1.330l-.81 2.590c-1.23.13-2.230.97-2.560 2.150L4.670 9.630c.64 1.900 2.530 1.270 2.530 1.270l2.070-.67c.34.74.96 1.310 1.730 1.590V19s-2 0-2 2v1h6v-1s0-2-2-2v-7.18c.12-.04.23-.1.33-.15M10.5 9A1.5 1.5 0 0 1 12 7.5A1.5 1.5 0 0 1 13.5 9a1.5 1.5 0 0 1-1.5 1.5A1.5 1.5 0 0 1 10.5 9"/>

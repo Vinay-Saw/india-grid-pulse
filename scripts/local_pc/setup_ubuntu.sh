@@ -45,11 +45,58 @@ python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
 
 echo "== 4/6  Neon connection string"
+# Cleans common paste slips (spaces, quotes, a leading "psql" or
+# "NEON_DATABASE_URL="), rejects a string pasted twice, and test-connects.
+# Prints the cleaned URL on stdout only when it works; never prints the password.
+check_url() {
+  CHECK_URL="$1" .venv/bin/python -I - <<'PY2'
+import os, sys
+import psycopg
+from psycopg.conninfo import conninfo_to_dict
+
+u = os.environ.get("CHECK_URL", "").replace("\r", "").strip()
+for prefix in ("psql ", "NEON_DATABASE_URL=", "DATABASE_URL="):
+    if u.startswith(prefix):
+        u = u[len(prefix):].strip()
+u = u.strip("'\"").strip()
+if not u.startswith(("postgresql://", "postgres://")):
+    sys.exit("   That doesn't start with postgresql:// - copy it from Neon > Connect.")
+if u.count("://") > 1:
+    sys.exit("   It looks like it was pasted twice. Paste it once only.")
+try:
+    info = conninfo_to_dict(u)
+except Exception as e:
+    sys.exit(f"   Not a valid connection string ({str(e).splitlines()[0][:120]}).")
+try:
+    with psycopg.connect(u, connect_timeout=20) as conn:
+        conn.execute("SELECT 1")
+except Exception as e:
+    sys.exit(f"   Could not connect: {str(e).splitlines()[0][:160]}")
+print(f"   Connected to {info.get('host')} / {info.get('dbname')}", file=sys.stderr)
+print(u)
+PY2
+}
+
+if [ -s .env ]; then
+  saved=$(sed -n 's/^NEON_DATABASE_URL=//p' .env | head -n 1)
+  if ! url=$(check_url "$saved"); then
+    echo "   The saved connection string doesn't work, so it will be asked again."
+    rm -f .env
+  fi
+fi
 if [ ! -s .env ]; then
-  read -r -s -p "   Paste NEON_DATABASE_URL (input hidden), then Enter: " url; echo
-  case "$url" in postgresql://*|postgres://*) ;; *) echo "   That doesn't look like a postgresql:// URL"; exit 1;; esac
-  umask 077
-  printf 'NEON_DATABASE_URL=%s\n' "$url" > .env
+  echo "   Copy it from Neon > Connect (or your GitHub secret). Nothing shows while"
+  echo "   you paste - that's normal. Paste ONCE, then press Enter."
+  for attempt in 1 2 3; do
+    read -r -s -p "   NEON_DATABASE_URL: " raw; echo
+    if url=$(check_url "$raw"); then
+      umask 077
+      printf 'NEON_DATABASE_URL=%s\n' "$url" > .env
+      break
+    fi
+    if [ "$attempt" = 3 ]; then echo "   Stopping after 3 tries. Run the script again when ready."; exit 1; fi
+    echo "   Let's try again."
+  done
 fi
 chmod 600 .env
 

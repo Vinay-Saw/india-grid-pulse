@@ -49,7 +49,7 @@ flowchart LR
 Grid-India publishes a daily **Power Supply Position (PSP)** spreadsheet: demand met, shortages, and hydro / wind / solar generation for All-India and each region, plus demand and energy for every state and large grid entity.
 
 - **Access problem:** Grid-India's servers refuse connections from outside India, and that includes GitHub's runners (tested: the old `report.grid-india.in` host no longer resolves, and `grid-india.in` resets the connection). So there are two sources, recorded in a `source` column:
-  - `grid-india`: the spreadsheet downloaded and parsed directly (`pipeline.extract_grid direct`), run twice a day from a free Oracle Cloud server in India ([setup guide](docs/india-server.md)). These rows always win.
+  - `grid-india`: the spreadsheet downloaded and parsed directly (`pipeline.extract_grid direct`), run twice a day from a machine in India: your own Windows PC ([setup guide](docs/local-pc.md)) or a free Oracle Cloud server ([setup guide](docs/india-server.md)). These rows always win.
   - `mirror:grid-sentinel`: the same reports already parsed to CSV by the MIT-licensed [Grid-Sentinel](https://github.com/HalcyonVector/Grid-Sentinel) project. Used for history (Dec 2018 onward) and as a daily fallback from GitHub.
 - **Parser:** label-based, not position-based, so it handles the layout drift between 2023 and 2026 reports (tested on both, `tests/fixtures/psp/`).
 - **Names change over time** ("Railways_NR ISTS" became "Bulk Consumer_NR ISTS"; DD and DNH merged in June 2022; J&K and Ladakh are one line). Names resolve through `core.dim_state_alias`. An unknown entity is added automatically with the region of the row above it, and is logged.

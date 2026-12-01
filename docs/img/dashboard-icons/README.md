@@ -16,6 +16,13 @@ The SVG each PNG was rendered from is in `src/` (re-render with `rsvg-convert -w
 | `kpi-solar-share.png` | Scorecard "Solar share" (amber) | 40 × 40 px | Tabler `sun` |
 | `header-illustration.png` | Decorative header artwork (turbines, solar panels, sun, hills) | 200 × 56 px | Material Design Icons `wind-turbine`, `solar-panel-large`; hills and sun drawn for this project |
 
+How they sit in the report:
+
+- Nav icons are placed at x = 28 on each 176 × 44 sidebar button. The navy icons are report-level and link to their page, so a click on the icon still navigates. The white icon is page-level and sits on that page's blue (active) button.
+- Looker buttons only centre their text. To line the labels up 44 px from the button's left edge, the labels carry spaces: 12 leading spaces before "Model & Data Quality", 5 before "Renewable Hubs", and 9 trailing spaces after "Overview". Keep them if you rename a button.
+- KPI icons sit at the right of each scorecard (card x + 272, y = 128).
+- Every image has a transparent background and no border. The report theme gives new images a white background and a 1 px border, so change both on any image you add.
+
 PNGs are rendered at 3× (icons) or 4× (illustration) so they stay sharp when Looker scales them.
 Colours follow the dashboard palette: navy `#14213D`, blue `#2478F2`, teal `#0F9F8F`, amber `#D97706`, purple `#9562DC`.
 

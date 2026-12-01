@@ -72,6 +72,8 @@ The daily run ends with three steps, all logged to `ops.etl_run_log`:
 
 Built in Data Studio (formerly Looker Studio) on the `public.dash_*` views (`sql/006_views.sql`, `sql/007_dashboard_public.sql`). It connects as a **read-only role** (`looker_ro`: SELECT on the dashboard views only, no access to raw tables), and data freshness is 12 hours.
 
+Layout: 1600 × 1000 canvas with a left sidebar (page buttons with icons; the current page is highlighted), a header with a date-range control, and white cards on a light-blue background. Hub tables use the short hub names listed under [Hub names](#hub-names). Icons and the header artwork are PNGs in [`docs/img/dashboard-icons/`](docs/img/dashboard-icons/) (Tabler, MIT; Material Design Icons, Apache 2.0), loaded by the report from this repo, so keep their file names unchanged.
+
 | Page | What it shows |
 | --- | --- |
 | National pulse | Highest peak demand, energy met, renewable and solar share; daily peak demand with a 7-day average (window function); generation mix by financial year |

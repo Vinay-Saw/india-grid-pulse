@@ -82,11 +82,26 @@ Built in Data Studio (formerly Looker Studio) on the `public.dash_*` views (`sql
 ![Renewable hubs](docs/img/dashboard-hubs.jpg)
 ![Model check and pipeline health](docs/img/dashboard-model-check.jpg)
 
+## Hub names
+
+Dashboard tables show a short name (`core.dim_energy_hub.hub_short_name`, exposed as `hub_short` in `public.dash_hub_daily`) so the columns stay narrow. The full name stays in `hub_name` / `hub`. Short names are seeded in `sql/002_dims.sql`, only fill blanks (an edited name is kept), and must be unique.
+
+| ID | Short name (dashboard) | Full name | State | Type |
+| --- | --- | --- | --- | --- |
+| 1 | Bhadla | Bhadla Solar Park | Rajasthan | solar |
+| 2 | Khavda | Khavda RE Park | Gujarat | hybrid |
+| 3 | Charanka | Charanka Solar Park | Gujarat | solar |
+| 4 | Pavagada | Pavagada Solar Park | Karnataka | solar |
+| 5 | Kurnool | Kurnool Ultra Mega Solar Park | Andhra Pradesh | solar |
+| 6 | Rewa | Rewa Ultra Mega Solar | Madhya Pradesh | solar |
+| 7 | Muppandal | Muppandal wind cluster | Tamil Nadu | wind |
+| 8 | Jaisalmer | Jaisalmer wind cluster | Rajasthan | wind |
+
 ## Data model
 
 | Schema | Table | Grain |
 | --- | --- | --- |
-| core | `dim_energy_hub` | hub |
+| core | `dim_energy_hub` | hub (full name + short display name) |
 | core | `dim_state`, `dim_state_alias` | state / UT / grid entity, with region; PSP name aliases |
 | core | `dim_region` | NR, WR, SR, ER, NER |
 | core | `dim_date` | day, 2020–2035 (Indian FY, IMD season) |

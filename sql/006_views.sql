@@ -25,7 +25,8 @@ SELECT
     w.sd_cf_30d,
     a.capacity_factor / NULLIF(w.avg_cf_30d, 0) - 1           AS cf_vs_30d,
     (a.capacity_factor - w.avg_cf_30d) / NULLIF(w.sd_cf_30d, 0) AS cf_zscore,
-    COALESCE(a.capacity_factor < 0.7 * w.avg_cf_30d, false)   AS stress_flag
+    COALESCE(a.capacity_factor < 0.7 * w.avg_cf_30d, false)   AS stress_flag,
+    COALESCE(e.hub_short_name, e.hub_name)                    AS hub_short_name  -- last: CREATE OR REPLACE can only append columns
 FROM mart.agg_daily_hub a
 JOIN core.dim_energy_hub e USING (hub_id)
 JOIN core.dim_date d ON d.date_key = a.day

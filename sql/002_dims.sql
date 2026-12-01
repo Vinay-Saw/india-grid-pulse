@@ -26,6 +26,28 @@ INSERT INTO core.dim_energy_hub (hub_id, hub_name, state, energy_type, lat, lon,
     (8, 'Jaisalmer wind cluster',        'Rajasthan',      'wind',   26.9200, 70.9000, true)
 ON CONFLICT (hub_id) DO NOTHING;   -- never overwrite coordinates/capacity edited in the database
 
+-- Short display names for dashboard tables, where the full names don't fit.
+-- The full name stays in hub_name; README "Hub names" lists both.
+-- Only fills blanks, so a short name edited in the database is kept.
+ALTER TABLE core.dim_energy_hub ADD COLUMN IF NOT EXISTS hub_short_name text;
+CREATE UNIQUE INDEX IF NOT EXISTS dim_energy_hub_short_name_key ON core.dim_energy_hub (hub_short_name);
+COMMENT ON COLUMN core.dim_energy_hub.hub_short_name IS
+    'Short display name for dashboard tables (full name in hub_name)';
+
+UPDATE core.dim_energy_hub e
+SET hub_short_name = v.short_name
+FROM (VALUES
+    (1, 'Bhadla'),
+    (2, 'Khavda'),
+    (3, 'Charanka'),
+    (4, 'Pavagada'),
+    (5, 'Kurnool'),
+    (6, 'Rewa'),
+    (7, 'Muppandal'),
+    (8, 'Jaisalmer')
+) AS v (hub_id, short_name)
+WHERE e.hub_id = v.hub_id AND e.hub_short_name IS NULL;
+
 -- ---------------------------------------------------------------- states / UTs by grid region
 -- psp_name is filled on Day 3 once the PSP report's exact spellings are known.
 

@@ -39,6 +39,7 @@ SELECT day                     AS date,
        season                  AS season,
        month_name              AS month,
        hub_name                AS hub,
+       hub_short_name          AS hub_short,   -- table label; full name in `hub`
        state                   AS state,
        energy_type             AS type,
        grid_region             AS grid_region,

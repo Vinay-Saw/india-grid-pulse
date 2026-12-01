@@ -130,3 +130,9 @@ def test_grid_state_expires_by_whole_month(conn, tmp_path):
     months = [r[0] for r in conn.execute(
         "SELECT DISTINCT date_trunc('month', report_date)::date FROM hot.fact_daily_grid_state")]
     assert months == [date(2021, 11, 1)]
+
+
+def test_vacuum_runs_outside_a_transaction():
+    # Regression: VACUUM inside the IST-session connection raised "cannot run
+    # inside a transaction block" and failed the daily workflow.
+    retention.vacuum(DB_URL)

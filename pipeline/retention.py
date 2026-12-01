@@ -30,6 +30,8 @@ from datetime import date, datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import psycopg
+
 from pipeline import config
 from pipeline.db import connect, log_run_end, log_run_start
 from pipeline.extract_weather import years_ago
@@ -207,10 +209,15 @@ def purge(conn, root: Path, today: date) -> dict[str, int]:
     return deleted
 
 
-def vacuum() -> None:
-    """Let Postgres reuse the freed space (VACUUM cannot run inside a transaction)."""
-    with connect() as conn:
-        conn.autocommit = True
+def vacuum(database_url: str | None = None) -> None:
+    """Let Postgres reuse the freed space.
+
+    VACUUM cannot run inside a transaction, so this opens its own autocommit
+    connection: `db.connect()` runs SET TIME ZONE first, which would already
+    have opened one (the 1 Dec 2026 run failed exactly like that).
+    """
+    with psycopg.connect(database_url or config.database_url(), autocommit=True,
+                         connect_timeout=30) as conn:
         for spec in SPECS:
             conn.execute(f"VACUUM (ANALYZE) {spec.table}")
 

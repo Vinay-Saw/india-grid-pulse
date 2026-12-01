@@ -5,7 +5,7 @@ A self-running data pipeline that tracks **solar and wind potential at 8 of Indi
 [![Tests](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/tests.yml)
 [![Daily ETL](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml/badge.svg)](https://github.com/Vinay-Saw/india-grid-pulse/actions/workflows/etl_daily.yml)
 
-> Status: **Day 6 — live dashboard.** Pipeline, 5-year retention, data-quality checks and a 3-page Data Studio (Looker Studio) report are running. **[Open the live dashboard](https://datastudio.google.com/reporting/18b32a2e-030b-4ea9-91ba-d4b1ffcf4106)**.
+> Status: **live.** Pipeline, 5-year retention, data-quality checks and a 3-page Data Studio (Looker Studio) report are running. **[Open the live dashboard](https://datastudio.google.com/reporting/18b32a2e-030b-4ea9-91ba-d4b1ffcf4106)**.
 
 ## Architecture
 
@@ -149,15 +149,6 @@ pip install -r requirements-dev.txt
 TEST_DATABASE_URL=postgresql://... python -m pytest
 ```
 
-## Roadmap
-
-- [x] Day 1 — schemas, dimension tables, hub list, date dimension
-- [x] Day 2 — Open-Meteo extractor + 5-year backfill
-- [x] Day 3 — Grid-India PSP parser + backfill (mirror now; direct download from an India server next)
-- [x] Day 4 — rollup, retention, quality checks
-- [x] Day 5 — scheduled GitHub Actions pipeline
-- [x] Day 6 — Data Studio (Looker Studio) dashboard
-- [ ] Day 7 — write-up and screenshots
 
 ## Notes
 

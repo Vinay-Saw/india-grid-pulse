@@ -13,8 +13,10 @@
 #   1. checks that Grid-India answers from this PC
 #   2. clones the repo to %USERPROFILE%\india-grid-pulse and creates a virtualenv
 #   3. asks for the Neon connection string and stores it in .env (only on this PC)
-#   4. runs one load of the last 7 days as a test
-#   5. schedules it daily at 11:47 and 16:47; a missed run starts when the PC is next on
+#   4. runs a first load: every day missing since the newest one in the database
+#   5. adds a desktop shortcut "Update India Grid data" to run it whenever you
+#      like, and a daily 11:47 / 16:47 task that runs when the PC is next on.
+#      Either way each run catches up on all days missed since the last one.
 
 $ErrorActionPreference = 'Stop'
 $RepoUrl = 'https://github.com/Vinay-Saw/india-grid-pulse.git'
@@ -52,41 +54,75 @@ $Py = Join-Path $AppDir '.venv\Scripts\python.exe'
 & $Py -m pip install -q -r requirements.txt
 
 Write-Host '== 3/5  Neon connection string'
+# pipeline.check_db_url cleans paste slips, rejects a double paste and
+# test-connects; it prints the cleaned string only when it works.
+function Test-DbUrl([string]$raw) {
+    $env:CHECK_URL = $raw
+    try { $out = & $Py -m pipeline.check_db_url } finally { Remove-Item Env:CHECK_URL -ErrorAction SilentlyContinue }
+    if ($LASTEXITCODE -eq 0 -and $out) { return ($out | Select-Object -Last 1) }
+    return $null
+}
 $EnvFile = Join-Path $AppDir '.env'
-if (-not (Test-Path $EnvFile) -or (Get-Item $EnvFile).Length -eq 0) {
-    $secure = Read-Host '   Paste NEON_DATABASE_URL (hidden), then Enter' -AsSecureString
-    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
-    try { $url = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
-    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
-    if ($url -notmatch '^postgres(ql)?://') { Write-Host "   That doesn't look like a postgresql:// URL"; exit 1 }
+if ((Test-Path $EnvFile) -and (Get-Item $EnvFile).Length -gt 0) {
+    $saved = (Get-Content $EnvFile | Where-Object { $_ -like 'NEON_DATABASE_URL=*' } | Select-Object -First 1)
+    if (-not (Test-DbUrl ("$saved" -replace '^NEON_DATABASE_URL=', ''))) {
+        Write-Host '   The saved connection string does not work, so it will be asked again.'
+        Remove-Item $EnvFile -Force
+    }
+}
+if (-not (Test-Path $EnvFile)) {
+    Write-Host '   Copy it from Neon > Connect (or your GitHub secret). Nothing shows while'
+    Write-Host '   you paste - that is normal. Paste ONCE (right-click or Ctrl+V), then Enter.'
+    $url = $null
+    foreach ($attempt in 1..3) {
+        $secure = Read-Host '   NEON_DATABASE_URL' -AsSecureString
+        $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secure)
+        try { $raw = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
+        finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+        $url = Test-DbUrl $raw
+        if ($url) { break }
+        if ($attempt -lt 3) { Write-Host "   Let's try again." }
+    }
+    if (-not $url) { Write-Host '   Stopping after 3 tries. Run the script again when ready.'; exit 1 }
     [IO.File]::WriteAllText($EnvFile, "NEON_DATABASE_URL=$url`n")   # UTF-8, no BOM
 }
 # Only this Windows user may read .env.
 icacls $EnvFile /inheritance:r /grant:r "$($env:USERNAME):(R,W)" | Out-Null
 
-Write-Host '== 4/5  Test load (last 7 days from Grid-India)'
+Write-Host '== 4/5  First load (every day missing since the newest one in the database)'
+Write-Host '   This can take a few minutes; each day is one small download.'
 & $Py -m pipeline.extract_grid direct
 if ($LASTEXITCODE -ne 0) { Write-Host '   The load failed; send the output above to Claude.'; exit 1 }
 $found = @'
 from pipeline.db import connect
 with connect() as c:
-    print(c.execute("SELECT count(*) FROM mart.agg_daily_grid_india "
-                    "WHERE source = 'grid-india' AND report_date >= current_date - 10").fetchone()[0])
+    n, last = c.execute("SELECT count(*), max(report_date) FROM mart.agg_daily_grid_india "
+                        "WHERE source = 'grid-india'").fetchone()
+    print(n, last)
 '@ | & $Py -
-Write-Host "   days loaded straight from Grid-India: $found"
-if ("$found".Trim() -eq '0') {
+Write-Host "   days loaded straight from Grid-India so far, and the newest: $found"
+if ("$found".Trim() -like '0 *') {
     Write-Host '   Connected, but no reports were found. Send the output above to Claude before scheduling.'
     exit 1
 }
 
-Write-Host '== 5/5  Scheduling at 11:47 and 16:47 every day'
+Write-Host '== 5/5  Desktop shortcut, plus a daily task at 11:47 and 16:47'
 $runner = Join-Path $AppDir 'scripts\local_pc\run_grid.ps1'
+$shell = New-Object -ComObject WScript.Shell
+$lnk = $shell.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Update India Grid data.lnk'))
+$lnk.TargetPath = 'powershell.exe'
+$lnk.Arguments = "-NoProfile -ExecutionPolicy Bypass -File `"$runner`" -Show"
+$lnk.WorkingDirectory = $AppDir
+$lnk.Description = 'Load all Grid-India reports missed since the last run into Neon'
+$lnk.Save()
+Write-Host '   Desktop shortcut: "Update India Grid data" - double-click it whenever you like.'
 $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
     -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$runner`""
 $triggers = @((New-ScheduledTaskTrigger -Daily -At '11:47'), (New-ScheduledTaskTrigger -Daily -At '16:47'))
 $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -RunOnlyIfNetworkAvailable `
-    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Minutes 20)
+    -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries -ExecutionTimeLimit (New-TimeSpan -Hours 2)
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $triggers -Settings $settings `
     -Description 'Downloads the daily Grid-India PSP report into Neon (india-grid-pulse).' -Force | Out-Null
 Get-ScheduledTask -TaskName $TaskName | Select-Object TaskName, State | Format-Table -AutoSize
-Write-Host "Done. Log: $AppDir\grid.log   Remove later with: Unregister-ScheduledTask -TaskName '$TaskName'"
+Write-Host 'Done. The task only runs while the PC is on; any run (task or shortcut) catches up on missed days.'
+Write-Host "Log: $AppDir\grid.log   Remove the task later with: Unregister-ScheduledTask -TaskName '$TaskName'"

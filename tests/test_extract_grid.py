@@ -180,3 +180,30 @@ def test_direct_mode_downloads_each_day_once(conn, monkeypatch):
     calls.clear()
     eg.run_direct(conn, days, date(2026, 11, 23))
     assert calls == [date(2026, 11, 21)]                       # 22nd already loaded directly
+
+
+@needs_db
+def test_direct_days_catch_up_from_newest_loaded_day(conn):
+    today = date(2026, 12, 20)
+    add = lambda d, src: conn.execute(
+        "INSERT INTO mart.agg_daily_grid_india (report_date, source) VALUES (%s, %s)", (d, src))
+
+    # empty database: go back the full catch-up limit
+    days = eg.direct_days(conn, today)
+    assert days[-1] == date(2026, 12, 19) and len(days) == config.GRID_DIRECT_MAX_CATCHUP_DAYS
+
+    # only mirror rows (lagging): start the day after the newest mirror day
+    add(date(2026, 11, 20), config.GRID_SOURCE_MIRROR)
+    assert eg.direct_days(conn, today)[0] == date(2026, 11, 21)
+
+    # a direct load exists: start after it, even after a three-week break
+    add(date(2026, 11, 25), config.GRID_SOURCE_DIRECT)
+    days = eg.direct_days(conn, today)
+    assert days[0] == date(2026, 11, 26) and days[-1] == date(2026, 12, 19) and len(days) == 24
+
+    # recent direct load: still re-check at least the last week
+    add(date(2026, 12, 19), config.GRID_SOURCE_DIRECT)
+    assert eg.direct_days(conn, today)[0] == date(2026, 12, 13)
+
+    # explicit --since wins
+    assert eg.direct_days(conn, today, date(2026, 12, 1))[0] == date(2026, 12, 1)

@@ -10,7 +10,7 @@
 #   2. checks that Grid-India answers from this machine
 #   3. clones the repo to ~/india-grid-pulse and creates a virtualenv
 #   4. asks for the Neon connection string and stores it in .env (chmod 600)
-#   5. runs one load of the last 7 days as a test
+#   5. runs a first load: every day missing since the newest one in the database
 #   6. schedules it with a systemd user timer at 11:47 and 16:47 IST; a run
 #      missed while the machine was off starts as soon as you next log in
 set -euo pipefail
@@ -45,37 +45,9 @@ python3 -m venv .venv
 .venv/bin/pip install -q -r requirements.txt
 
 echo "== 4/6  Neon connection string"
-# Cleans common paste slips (spaces, quotes, a leading "psql" or
-# "NEON_DATABASE_URL="), rejects a string pasted twice, and test-connects.
-# Prints the cleaned URL on stdout only when it works; never prints the password.
-check_url() {
-  CHECK_URL="$1" .venv/bin/python -I - <<'PY2'
-import os, sys
-import psycopg
-from psycopg.conninfo import conninfo_to_dict
-
-u = os.environ.get("CHECK_URL", "").replace("\r", "").strip()
-for prefix in ("psql ", "NEON_DATABASE_URL=", "DATABASE_URL="):
-    if u.startswith(prefix):
-        u = u[len(prefix):].strip()
-u = u.strip("'\"").strip()
-if not u.startswith(("postgresql://", "postgres://")):
-    sys.exit("   That doesn't start with postgresql:// - copy it from Neon > Connect.")
-if u.count("://") > 1:
-    sys.exit("   It looks like it was pasted twice. Paste it once only.")
-try:
-    info = conninfo_to_dict(u)
-except Exception as e:
-    sys.exit(f"   Not a valid connection string ({str(e).splitlines()[0][:120]}).")
-try:
-    with psycopg.connect(u, connect_timeout=20) as conn:
-        conn.execute("SELECT 1")
-except Exception as e:
-    sys.exit(f"   Could not connect: {str(e).splitlines()[0][:160]}")
-print(f"   Connected to {info.get('host')} / {info.get('dbname')}", file=sys.stderr)
-print(u)
-PY2
-}
+# pipeline.check_db_url cleans paste slips, rejects a double paste and
+# test-connects; it prints the cleaned string only when it works.
+check_url() { CHECK_URL="$1" .venv/bin/python -m pipeline.check_db_url; }
 
 if [ -s .env ]; then
   saved=$(sed -n 's/^NEON_DATABASE_URL=//p' .env | head -n 1)
@@ -100,13 +72,13 @@ if [ ! -s .env ]; then
 fi
 chmod 600 .env
 
-echo "== 5/6  Test load (last 7 days from Grid-India)"
+echo "== 5/6  First load (every day missing since the newest one in the database)"
 .venv/bin/python -m pipeline.extract_grid direct
 found=$(.venv/bin/python - <<'PY'
 from pipeline.db import connect
 with connect() as c:
     print(c.execute("SELECT count(*) FROM mart.agg_daily_grid_india "
-                    "WHERE source = 'grid-india' AND report_date >= current_date - 10").fetchone()[0])
+                    "WHERE source = 'grid-india'").fetchone()[0])
 PY
 )
 echo "   days loaded straight from Grid-India: $found"
@@ -128,7 +100,7 @@ After=network-online.target
 Type=oneshot
 WorkingDirectory=$APP_DIR
 ExecStart=/bin/bash -c '$APP_DIR/scripts/india_server/run_grid.sh >> %h/grid.log 2>&1'
-TimeoutStartSec=20min
+TimeoutStartSec=2h
 EOF
 cat > "$HOME/.config/systemd/user/$UNIT.timer" <<EOF
 [Unit]

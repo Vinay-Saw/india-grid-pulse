@@ -6,10 +6,13 @@ Three modes, all writing the same tables:
         Reads the public Grid-Sentinel CSVs on GitHub (parsed copies of the same
         PSP reports). Used for history, and as a daily fallback. Works anywhere.
 
-    python -m pipeline.extract_grid direct [--date YYYY-MM-DD]
+    python -m pipeline.extract_grid direct [--date YYYY-MM-DD | --since YYYY-MM-DD]
         Downloads the PSP spreadsheet from Grid-India and parses it. Grid-India
-        refuses connections from outside India, so this runs on the India server.
-        Without --date it re-checks the last GRID_DIRECT_LOOKBACK_DAYS days.
+        refuses connections from outside India, so this runs on a PC in India.
+        Without options it catches up: every day from the one after the newest
+        report already in the database up to yesterday (at least the last
+        GRID_DIRECT_LOOKBACK_DAYS days), so it can be run daily, weekly or
+        whenever - nothing is skipped.
 
     python -m pipeline.extract_grid file PATH.xls [PATH.xls ...]
         Parses PSP spreadsheets already on disk.
@@ -489,6 +492,27 @@ def run_mirror(conn, since: date, today: date) -> tuple[int, str]:
     return written, note
 
 
+def direct_days(conn, today: date, since: date | None = None) -> list[date]:
+    """Days a direct run should cover, oldest first, ending yesterday.
+
+    Starts the day after the newest report loaded straight from Grid-India
+    (before the first direct load: the newest from any source), but always
+    covers at least the last GRID_DIRECT_LOOKBACK_DAYS days (late or revised
+    reports) and never reaches back more than GRID_DIRECT_MAX_CATCHUP_DAYS.
+    Runs can therefore be irregular: a run after a three-week break loads all
+    three weeks."""
+    if since is None:
+        direct, any_source = conn.execute(
+            "SELECT max(report_date) FILTER (WHERE source = %s), max(report_date) "
+            "FROM mart.agg_daily_grid_india", (config.GRID_SOURCE_DIRECT,)).fetchone()
+        newest = direct or any_source
+        since = newest + timedelta(days=1) if newest else today - timedelta(days=config.GRID_DIRECT_MAX_CATCHUP_DAYS)
+        since = min(since, today - timedelta(days=config.GRID_DIRECT_LOOKBACK_DAYS))
+        since = max(since, today - timedelta(days=config.GRID_DIRECT_MAX_CATCHUP_DAYS))
+    yesterday = today - timedelta(days=1)
+    return [since + timedelta(days=i) for i in range((yesterday - since).days + 1)]
+
+
 def run_direct(conn, days: list[date], today: date, skip_loaded: bool = True) -> tuple[int, str, list[date]]:
     resolver = StateResolver(conn)
     written, loaded, missing = 0, [], []
@@ -532,7 +556,9 @@ def main(argv: list[str] | None = None) -> int:
     m = sub.add_parser("mirror", help="load from the public Grid-Sentinel CSVs")
     m.add_argument("--since", type=date.fromisoformat, default=date.fromisoformat(config.GRID_HISTORY_START))
     d = sub.add_parser("direct", help="download from Grid-India (India server only)")
-    d.add_argument("--date", type=date.fromisoformat)
+    g = d.add_mutually_exclusive_group()
+    g.add_argument("--date", type=date.fromisoformat, help="load just this day (even if loaded before)")
+    g.add_argument("--since", type=date.fromisoformat, help="catch up from this day instead of the newest in the database")
     f = sub.add_parser("file", help="parse PSP spreadsheets on disk")
     f.add_argument("paths", nargs="+", type=Path)
     args = parser.parse_args(argv)
@@ -548,10 +574,12 @@ def main(argv: list[str] | None = None) -> int:
             if args.mode == "mirror":
                 written, note = run_mirror(conn, args.since, today)
             elif args.mode == "direct":
-                days = [args.date] if args.date else [
-                    today - timedelta(days=i) for i in range(config.GRID_DIRECT_LOOKBACK_DAYS, 0, -1)
-                ]
+                days = [args.date] if args.date else direct_days(conn, today, args.since)
+                log.info("direct: checking %s day(s), %s to %s", len(days),
+                         days[0] if days else "-", days[-1] if days else "-")
                 written, note, missing = run_direct(conn, days, today, skip_loaded=not args.date)
+                if days:
+                    note = f"{days[0]}..{days[-1]} " + note
                 if today - timedelta(days=1) in missing:
                     status = "partial"   # yesterday's report not out yet; a later run picks it up
             else:

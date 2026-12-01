@@ -91,7 +91,9 @@ GRID_MIRROR_DAILY_CSV = "Dataset/study1_daily.csv"
 GRID_MIRROR_STATES_CSV = "Dataset/study3_states.csv"
 GRID_HISTORY_START = "2018-01-01"     # All-India / region summaries are kept forever
 GRID_CDN_BASE = "https://webcdn.grid-india.in"
-GRID_DIRECT_LOOKBACK_DAYS = 7         # direct mode re-checks the last N days
+GRID_DIRECT_LOOKBACK_DAYS = 7         # direct mode always re-checks at least the last N days
+GRID_DIRECT_MAX_CATCHUP_DAYS = 366    # ...and catches up at most this far back
+                                      # (older gaps are covered by the mirror)
 
 # --- Output estimate (labelled proxy, not metered generation) --------------
 SOLAR_PERFORMANCE_RATIO = 0.80

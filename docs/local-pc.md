@@ -39,8 +39,10 @@ The timer runs while you are logged in; a run missed while the machine was off o
    winget install -e --id Git.Git
    ```
    Close PowerShell and open it again.
-2. Download [`scripts/local_pc/setup_windows.ps1`](../scripts/local_pc/setup_windows.ps1) and run it:
+2. Download [`scripts/local_pc/setup_windows.ps1`](../scripts/local_pc/setup_windows.ps1) and run it (these three lines; run them again any time to repair or update the setup):
    ```powershell
+   cd $env:USERPROFILE\Downloads
+   Invoke-WebRequest https://raw.githubusercontent.com/Vinay-Saw/india-grid-pulse/main/scripts/local_pc/setup_windows.ps1 -OutFile setup_windows.ps1
    powershell -ExecutionPolicy Bypass -File .\setup_windows.ps1
    ```
 3. When asked, paste the Neon connection string **once** (nothing shows while you paste) (the same value as the `NEON_DATABASE_URL` GitHub secret: Neon console, **Connect**). It is saved only in `%USERPROFILE%\india-grid-pulse\.env`, readable only by your Windows user, and never committed.

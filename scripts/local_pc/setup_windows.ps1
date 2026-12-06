@@ -63,6 +63,10 @@ function Test-DbUrl([string]$raw) {
     return $null
 }
 $EnvFile = Join-Path $AppDir '.env'
+# An earlier version of this script could lock .env so that even Python could
+# not read it (PermissionError). Put normal permissions back first; the file is
+# locked to this user again further down.
+if (Test-Path $EnvFile) { icacls $EnvFile /reset | Out-Null }
 if ((Test-Path $EnvFile) -and (Get-Item $EnvFile).Length -gt 0) {
     $saved = (Get-Content $EnvFile | Where-Object { $_ -like 'NEON_DATABASE_URL=*' } | Select-Object -First 1)
     if (-not (Test-DbUrl ("$saved" -replace '^NEON_DATABASE_URL=', ''))) {
@@ -86,8 +90,15 @@ if (-not (Test-Path $EnvFile)) {
     if (-not $url) { Write-Host '   Stopping after 3 tries. Run the script again when ready.'; exit 1 }
     [IO.File]::WriteAllText($EnvFile, "NEON_DATABASE_URL=$url`n")   # UTF-8, no BOM
 }
-# Only this Windows user may read .env.
-icacls $EnvFile /inheritance:r /grant:r "$($env:USERNAME):(R,W)" | Out-Null
+# Only this Windows user may read .env. Grant by SID (not by user name, which
+# can map to the wrong account), then make sure Python can still read it.
+$Me = [Security.Principal.WindowsIdentity]::GetCurrent().User.Value
+icacls $EnvFile /inheritance:r /grant:r "*$($Me):(F)" | Out-Null
+& $Py -c "import sys; open(sys.argv[1], encoding='utf-8').read()" $EnvFile 2>$null
+if ($LASTEXITCODE -ne 0) {
+    icacls $EnvFile /reset | Out-Null
+    Write-Host '   Note: .env keeps the normal folder permissions on this PC.'
+}
 
 Write-Host '== 4/5  First load (every day missing since the newest one in the database)'
 Write-Host '   This can take a few minutes; each day is one small download.'

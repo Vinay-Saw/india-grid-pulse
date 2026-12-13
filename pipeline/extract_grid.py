@@ -31,6 +31,7 @@ import argparse
 import csv
 import io
 import logging
+import os
 import re
 import sys
 import time
@@ -296,9 +297,25 @@ def download_psp(day: date) -> bytes | None:
 # =========================================================================== mirror
 
 def _mirror_sha() -> str:
-    resp = _session.get(f"https://api.github.com/repos/{config.GRID_MIRROR_REPO}/commits/main", timeout=60)
-    resp.raise_for_status()
-    return resp.json()["sha"]
+    """Newest commit of the mirror, so both CSVs are read from the same snapshot.
+
+    Unauthenticated GitHub API calls are limited to 60 an hour per IP, and
+    GitHub's runners share IPs, so the workflow passes its own GITHUB_TOKEN.
+    If the lookup still fails, read the CSVs from the `main` branch instead:
+    raw.githubusercontent.com is not covered by that API limit.
+    """
+    headers = {"Accept": "application/vnd.github+json"}
+    token = os.environ.get("GITHUB_TOKEN")
+    if token:
+        headers["Authorization"] = f"Bearer {token}"
+    try:
+        resp = _session.get(f"https://api.github.com/repos/{config.GRID_MIRROR_REPO}/commits/main",
+                            headers=headers, timeout=60)
+        resp.raise_for_status()
+        return resp.json()["sha"]
+    except requests.RequestException as exc:
+        log.warning("mirror commit lookup failed (%s); reading the main branch instead", exc)
+        return "main"
 
 
 def _mirror_csv(sha: str, path: str) -> list[dict]:

@@ -207,3 +207,36 @@ def test_direct_days_catch_up_from_newest_loaded_day(conn):
 
     # explicit --since wins
     assert eg.direct_days(conn, today, date(2026, 12, 1))[0] == date(2026, 12, 1)
+
+
+# ------------------------------------------------------------------ mirror commit lookup
+
+class _Resp:
+    def __init__(self, status, body=None):
+        self.status_code, self._body = status, body or {}
+
+    def raise_for_status(self):
+        if self.status_code >= 400:
+            raise eg.requests.HTTPError(f"{self.status_code} Client Error: rate limit exceeded")
+
+    def json(self):
+        return self._body
+
+
+def test_mirror_sha_sends_token(monkeypatch):
+    seen = {}
+
+    def fake_get(url, headers=None, timeout=None):
+        seen.update(headers or {})
+        return _Resp(200, {"sha": "abc1234def"})
+
+    monkeypatch.setenv("GITHUB_TOKEN", "t0ken")
+    monkeypatch.setattr(eg._session, "get", fake_get)
+    assert eg._mirror_sha() == "abc1234def"
+    assert seen["Authorization"] == "Bearer t0ken"
+
+
+def test_mirror_sha_falls_back_to_main_on_rate_limit(monkeypatch):
+    monkeypatch.delenv("GITHUB_TOKEN", raising=False)
+    monkeypatch.setattr(eg._session, "get", lambda url, headers=None, timeout=None: _Resp(403))
+    assert eg._mirror_sha() == "main"

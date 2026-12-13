@@ -67,12 +67,30 @@ _session = requests.Session()
 _session.headers["User-Agent"] = config.HTTP_USER_AGENT
 
 
+class OpenMeteoQuotaExceeded(RuntimeError):
+    """Open-Meteo's free daily or hourly request limit is used up for this IP.
+
+    GitHub's runners share IP addresses with many other users, so this can
+    happen even though this pipeline itself makes only a few dozen requests a
+    day. Retrying within minutes cannot help, so the caller is told at once.
+    """
+
+
+def _is_quota_exhausted(resp: requests.Response) -> bool:
+    if resp.status_code != 429:
+        return False
+    text = resp.text.lower()
+    return "daily api request limit" in text or "hourly api request limit" in text
+
+
 def _get_json(url: str, params: dict, retries: int = 4) -> dict:
     """GET with backoff on rate limits and server errors."""
     for attempt in range(retries + 1):
         resp = _session.get(url, params=params, timeout=config.HTTP_TIMEOUT_SECONDS)
         if resp.status_code == 200:
             return resp.json()
+        if _is_quota_exhausted(resp):
+            raise OpenMeteoQuotaExceeded(f"Open-Meteo HTTP 429: {resp.text[:300]}")
         if resp.status_code in (429, 500, 502, 503, 504) and attempt < retries:
             wait = 15 * 2 ** attempt
             log.warning("HTTP %s from Open-Meteo, retrying in %ss", resp.status_code, wait)
@@ -225,29 +243,48 @@ def years_ago(d: date, years: int) -> date:
         return d.replace(year=d.year - years, day=28)
 
 
-def run_daily(conn) -> tuple[int, str]:
+def run_daily(conn) -> tuple[int, str, bool]:
+    """Returns (rows written, note, partial).
+
+    If Open-Meteo's request quota for this IP is used up, the rows already
+    fetched are kept and the run is reported as partial instead of failing the
+    whole workflow: the next scheduled run (or the backup run) fills the gap,
+    and the weather-freshness data-quality check still fails if weather stays
+    stale for more than a day.
+    """
+    progress = {"rows": 0, "notes": []}
+    try:
+        _run_daily(conn, progress)
+    except OpenMeteoQuotaExceeded as exc:
+        conn.rollback()  # rows already upserted were committed hub by hub
+        progress["notes"].append(
+            f"stopped early, Open-Meteo quota used up on this runner ({exc}); next run catches up")
+        log.warning("Open-Meteo quota used up on this runner; keeping %s rows already written",
+                    progress["rows"])
+        return progress["rows"], "; ".join(progress["notes"]), True
+    return progress["rows"], "; ".join(progress["notes"]), False
+
+
+def _run_daily(conn, progress: dict) -> None:
     now_ist = datetime.now(IST).replace(minute=0, second=0, microsecond=0)
     today = now_ist.date()
     hubs = load_hubs(conn)
-    total, notes = 0, []
 
     for hub in hubs:
         payload = fetch_forecast(hub, config.FORECAST_PAST_DAYS)
         rows = parse_payload(payload, hub["hub_id"], "forecast", not_after=now_ist)
-        total += upsert_rows(conn, rows)
+        progress["rows"] += upsert_rows(conn, rows)
         time.sleep(config.FORECAST_PAUSE_SECONDS)
-    notes.append(f"forecast: {len(hubs)} hubs")
+    progress["notes"].append(f"forecast: {len(hubs)} hubs")
 
     refresh_start = today - timedelta(days=config.ARCHIVE_REFRESH_FROM_DAYS_AGO)
     refresh_end = today - timedelta(days=config.ARCHIVE_DELAY_DAYS)
     for hub in hubs:
         payload = fetch_archive(hub, refresh_start, refresh_end)
         rows = parse_payload(payload, hub["hub_id"], "archive")
-        total += upsert_rows(conn, rows)
+        progress["rows"] += upsert_rows(conn, rows)
         time.sleep(config.ARCHIVE_PAUSE_SECONDS)
-    notes.append(f"archive refresh {refresh_start}..{refresh_end}")
-
-    return total, "; ".join(notes)
+    progress["notes"].append(f"archive refresh {refresh_start}..{refresh_end}")
 
 
 def run_backfill(conn, start: date, end: date, hub_ids: list[int] | None, force: bool) -> tuple[int, str]:
@@ -304,15 +341,16 @@ def main(argv: list[str] | None = None) -> int:
         job = f"weather_{args.mode}"
         run_id = log_run_start(conn, job)
         try:
+            partial = False
             if args.mode == "daily":
-                written, note = run_daily(conn)
+                written, note, partial = run_daily(conn)
             else:
                 written, note = run_backfill(conn, start, end, hub_ids, args.force)
         except Exception as exc:
             conn.rollback()
             log_run_end(conn, run_id, "failed", message=f"{type(exc).__name__}: {exc}"[:1000])
             raise
-        log_run_end(conn, run_id, "success", loaded=written, message=note)
+        log_run_end(conn, run_id, "partial" if partial else "success", loaded=written, message=note[:1000])
 
     log.info("%s finished: %s rows written (%s)", job, written, note)
     return 0

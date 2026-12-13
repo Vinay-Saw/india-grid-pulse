@@ -180,7 +180,8 @@ def test_daily_run(conn, monkeypatch):
     monkeypatch.setattr(ew, "fetch_archive", fake_archive)
     monkeypatch.setattr(ew.time, "sleep", lambda s: None)
 
-    ew.run_daily(conn)
+    _, _, partial = ew.run_daily(conn)
+    assert partial is False
     future = conn.execute(
         "SELECT count(*) FROM hot.fact_hourly_hub_weather WHERE ts_ist > %s", (now,)
     ).fetchone()[0]
@@ -189,3 +190,64 @@ def test_daily_run(conn, monkeypatch):
     assert future == 0
     assert hubs == 8
     assert sources == {"forecast", "archive"}
+
+
+# ------------------------------------------------------------------ Open-Meteo quota
+
+class _Resp:
+    def __init__(self, status, text):
+        self.status_code, self.text = status, text
+
+    def json(self):
+        return {}
+
+
+def test_daily_quota_429_is_not_retried(monkeypatch):
+    calls = []
+
+    def fake_get(url, params=None, timeout=None):
+        calls.append(url)
+        return _Resp(429, '{"reason":"Daily API request limit exceeded. Please try again tomorrow.","error":true}')
+
+    monkeypatch.setattr(ew._session, "get", fake_get)
+    monkeypatch.setattr(ew.time, "sleep", lambda s: pytest.fail("should not wait on a daily quota"))
+    with pytest.raises(ew.OpenMeteoQuotaExceeded):
+        ew._get_json("https://example.test", {})
+    assert len(calls) == 1
+
+
+def test_minutely_429_is_still_retried(monkeypatch):
+    responses = [_Resp(429, '{"reason":"Minutely API request limit exceeded."}'), _Resp(200, "{}")]
+    monkeypatch.setattr(ew._session, "get", lambda url, params=None, timeout=None: responses.pop(0))
+    monkeypatch.setattr(ew.time, "sleep", lambda s: None)
+    assert ew._get_json("https://example.test", {}) == {}
+
+
+class _FakeConn:
+    def __init__(self):
+        self.rolled_back = False
+
+    def rollback(self):
+        self.rolled_back = True
+
+
+def test_daily_run_stops_as_partial_on_quota(monkeypatch):
+    hubs = [{"hub_id": 1, "lat": 27.5, "lon": 71.9}, {"hub_id": 2, "lat": 10.0, "lon": 77.0}]
+    monkeypatch.setattr(ew, "load_hubs", lambda conn: hubs)
+    monkeypatch.setattr(ew.time, "sleep", lambda s: None)
+    monkeypatch.setattr(ew, "upsert_rows", lambda conn, rows: len(rows))
+
+    now = datetime.now(IST)
+    start = datetime(now.year, now.month, now.day) - timedelta(days=1)
+
+    def fake_forecast(hub, past_days):
+        if hub["hub_id"] == 2:
+            raise ew.OpenMeteoQuotaExceeded("Open-Meteo HTTP 429: daily limit")
+        return payload(start, 24, forecast=True)
+
+    monkeypatch.setattr(ew, "fetch_forecast", fake_forecast)
+    conn = _FakeConn()
+    written, note, partial = ew.run_daily(conn)
+    assert partial is True
+    assert written == 24          # hub 1's rows are kept
+    assert "quota" in note and conn.rolled_back
